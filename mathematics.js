@@ -111,9 +111,6 @@
   function shell(kicker,title,description,body,actions) {
     root.innerHTML = '<div class="math-workspace">'+heading(kicker,title,description,actions)+tabs()+body+'</div>';
     activeNav();
-    root.querySelectorAll("[data-math-tab]").forEach(function (item) {
-      item.addEventListener("click",function () { render(item.dataset.mathTab); });
-    });
   }
   function renderHome() {
     currentView = "home";
@@ -142,7 +139,7 @@
     const q = questions[index];
     if (!q) { finishAttempt(attempt); renderResult(attempt); return; }
     const answer = attempt.answers[index];
-    const progress = Math.round(index/questions.length*100);
+    const progress = Math.round(attempt.answers.length/questions.length*100);
     let choices = q.options.map(function (option,i) {
       const chosen = answer && answer.selected===i;
       const correct = answer && q.answer===i;
@@ -277,6 +274,7 @@
     if (!action) return;
     const name=action.dataset.mathAction;
     if(name==="start-diagnostic"){startAttempt();return;}
+    if(name==="continue-diagnostic"){currentAttempt=db.attempts.find(function(a){return !a.finished;})||null;renderDiagnostic();return;}
     if(name==="next-question"){
       const attempt=currentAttempt||db.attempts.find(function(a){return !a.finished;});
       if(!attempt)return;

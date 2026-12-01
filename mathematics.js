@@ -115,8 +115,10 @@
   function renderHome() {
     currentView = "home";
     const m = metrics();
+    const pending = db.attempts.find(function (item) { return !item.finished; });
     const accuracy = m.latest ? Math.round(m.correct/questions.length*100) : null;
-    const last = m.latest ? '<div class="math-last-result"><div><small>ÚLTIMA AVALIAÇÃO · '+dateLabel(m.latest.date)+'</small><strong>'+m.correct+' / '+questions.length+' acertos</strong><p>'+accuracy+'% de aproveitamento. Resultado de triagem, não certificado de domínio.</p></div>'+button("view-result","Ver análise","primary")+'</div>' :
+    const last = pending ? '<div class="math-start-card"><div><span class="math-kicker">AVALIAÇÃO EM ANDAMENTO</span><h2>Continue seu diagnóstico.</h2><p>Há '+pending.answers.length+' de '+questions.length+' questões respondidas. Seu progresso foi salvo neste navegador.</p></div>'+button("continue-diagnostic","Continuar avaliação","primary")+'</div>' :
+      m.latest ? '<div class="math-last-result"><div><small>ÚLTIMA AVALIAÇÃO · '+dateLabel(m.latest.date)+'</small><strong>'+m.correct+' / '+questions.length+' acertos</strong><p>'+accuracy+'% de aproveitamento. Resultado de triagem, não certificado de domínio.</p></div>'+button("view-result","Ver análise","primary")+' '+button("start-diagnostic","Nova avaliação","secondary")+'</div>' :
       '<div class="math-start-card"><div><span class="math-kicker">PONTO DE PARTIDA</span><h2>Descubra onde a base precisa ser reforçada.</h2><p>São 15 questões com correção assim que você marca a alternativa. O teste não tem cronômetro.</p></div>'+button("start-diagnostic","Iniciar diagnóstico","primary")+'</div>';
     let body = '<div class="math-metrics"><article><small>Avaliações concluídas</small><strong>'+m.attempts+'</strong><span>Histórico salvo neste navegador</span></article><article><small>Último desempenho</small><strong>'+(accuracy===null?"—":accuracy+"%")+'</strong><span>'+(m.latest?m.correct+" de "+questions.length+" acertos":"Ainda sem resultado")+'</span></article><article><small>Conteúdos dominados</small><strong>'+m.mastered+' / '+trail.length+'</strong><span>Marcados manualmente na trilha</span></article></div>';
     body += last;

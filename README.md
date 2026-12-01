@@ -21,11 +21,15 @@ Ambiente web de aprendizagem e acompanhamento para ENEM e vestibulares.
 - Exportação e importação dos dados flexíveis, além do backup de sessões e progresso.
 
 ## Módulo de Matemática e Raciocínio Lógico
-- Área própria integrada à navegação da Central.
-- Diagnóstico de 15 questões com correção e explicação imediatas.
-- Trilha de fundamentos com acompanhamento por tópico.
-- Primeira aula sobre ordem das operações e histórico de avaliações.
-- Registros locais no navegador; exportação de backup independente do módulo.
+- Painel de aprendizagem com indicadores de aproveitamento e retomada de avaliações interrompidas.
+- 14 aulas guiadas com objetivo, explicação, exemplo, erro comum e verificação de compreensão.
+- Banco inicial de 40 questões autorais, filtrável por assunto e nível.
+- Prática por assunto com correção imediata e explicação.
+- Simulados e diagnóstico geral sem gabarito antecipado, com navegação entre questões e correção ao finalizar.
+- Trilha curricular de 21 tópicos organizada por pré-requisitos.
+- Análise de lacunas por assunto, com faixas de desempenho e classificação de erros E1–E6.
+- Histórico separado por diagnóstico, prática e simulado; exportação e importação de backup.
+- Os dados do módulo são locais ao navegador e independentes do catálogo geral.
 
 ## Método pedagógico
 A sequência de trabalho é: diagnosticar → compreender → aplicar → corrigir → revisar. Assistir a uma aula ou ler um resumo não equivale a domínio. O avanço deve ser sustentado por questões, recuperação ativa e retenção.

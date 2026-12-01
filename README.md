@@ -20,6 +20,13 @@ Ambiente web de aprendizagem e acompanhamento para ENEM e vestibulares.
 - Biblioteca de prompts especializados para diagnóstico, aula, questões, análise de erros, revisão, redação e relatório à Central.
 - Exportação e importação dos dados flexíveis, além do backup de sessões e progresso.
 
+## Módulo de Matemática e Raciocínio Lógico
+- Área própria integrada à navegação da Central.
+- Diagnóstico de 15 questões com correção e explicação imediatas.
+- Trilha de fundamentos com acompanhamento por tópico.
+- Primeira aula sobre ordem das operações e histórico de avaliações.
+- Registros locais no navegador; exportação de backup independente do módulo.
+
 ## Método pedagógico
 A sequência de trabalho é: diagnosticar → compreender → aplicar → corrigir → revisar. Assistir a uma aula ou ler um resumo não equivale a domínio. O avanço deve ser sustentado por questões, recuperação ativa e retenção.
 

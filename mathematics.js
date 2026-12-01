@@ -247,7 +247,7 @@
   }
   if (!root) return;
   installNav();
-  if (location.hash.indexOf("advanced:mathematics")===0) render("home");
+  if (location.hash.indexOf("advanced:mathematics")===0 || location.search.indexOf("area=matematica")!==-1) render("home");
   document.addEventListener("click",function (event) {
     const tab = event.target.closest("[data-math-tab]");
     if (tab) { render(tab.dataset.mathTab); return; }

@@ -1,0 +1,101 @@
+/* Área de Matemática e Raciocínio Lógico */
+.math-workspace{color:var(--text);max-width:1180px;margin:0 auto}
+.math-page-header .eyebrow,.math-kicker{color:var(--gold);font-size:9px;letter-spacing:.16em;font-weight:750}
+.math-page-header h1{letter-spacing:-.035em}
+.math-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:-5px 0 20px;padding:7px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.math-tabs button{padding:9px 12px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:11px}
+.math-tabs button.active{background:var(--surface2);color:var(--gold)}
+.math-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.math-metrics article{padding:16px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.math-metrics small,.math-metrics span{display:block;color:var(--muted);font-size:10px}
+.math-metrics strong{display:block;margin:6px 0;font-size:26px}
+.math-start-card,.math-last-result,.math-lesson-hero,.math-result-hero{padding:23px;border:1px solid #6d5a3b;border-radius:13px;background:linear-gradient(115deg,#202b38,#19283b)}
+.math-start-card,.math-last-result{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.math-start-card h2,.math-last-result strong{display:block;margin:7px 0;font-size:22px;letter-spacing:-.025em}
+.math-start-card p,.math-last-result p,.math-lesson-hero p,.math-result-hero p{max-width:720px;margin:0;color:#bbc7d5;font-size:12px;line-height:1.65}
+.math-last-result small{color:#c5b18c;font-size:9px;letter-spacing:.13em}
+.math-home-grid,.math-lesson-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+.math-panel{margin:13px 0;padding:19px;border:1px solid var(--border);border-radius:11px;background:var(--surface)}
+.math-section-title h2,.math-panel h2,.math-panel h3{margin:5px 0 7px;font-size:16px}
+.math-section-title p,.math-panel>p{margin:4px 0 12px;color:var(--muted);font-size:11px;line-height:1.65}
+.math-roadmap{display:grid;gap:12px;padding-left:22px;color:var(--text)}
+.math-roadmap li{padding-left:3px}
+.math-roadmap b,.math-roadmap span{display:block}
+.math-roadmap b{font-size:12px}
+.math-roadmap span{margin-top:3px;color:var(--muted);font-size:10px}
+.math-panel-note,.math-storage-note{color:var(--muted);font-size:10px;line-height:1.6}
+.math-diagnostic-intro h2{margin:9px 0;font-size:22px}
+.math-diagnostic-intro>p{max-width:760px;color:var(--muted);font-size:12px;line-height:1.7}
+.math-test-meta{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.math-test-meta span,.math-missed-topics span{padding:7px 9px;border:1px solid var(--border);border-radius:20px;color:var(--muted);font-size:10px}
+.math-question-panel{padding:22px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.math-question-top{display:flex;justify-content:space-between;gap:12px;color:var(--gold);font-size:9px;letter-spacing:.11em}
+.math-progress{height:5px;margin:12px 0 22px;border-radius:10px;background:#29394f;overflow:hidden}
+.math-progress span{display:block;height:100%;background:var(--gold)}
+.math-question-panel h2{margin:0 0 19px;font-size:20px;line-height:1.45}
+.math-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.math-option{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);text-align:left;font-size:12px;cursor:pointer}
+.math-option:hover:not(:disabled){border-color:var(--gold)}
+.math-option:disabled{cursor:default;opacity:1}
+.math-option-letter{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border:1px solid var(--border);border-radius:7px;color:var(--gold);font-size:10px;font-weight:750}
+.math-option-mark{margin-left:auto;color:inherit;font-size:9px}
+.math-option.is-correct{border-color:#4c8063;background:rgba(40,105,68,.18)}
+.math-option.is-correct .math-option-letter{border-color:#4c8063;color:#a4d6b5}
+.math-option.is-wrong{border-color:#895748;background:rgba(128,55,40,.17)}
+.math-option.is-wrong .math-option-letter{border-color:#895748;color:#e7ab9b}
+.math-feedback{margin-top:15px;padding:13px;border:1px solid var(--border);border-radius:9px}
+.math-feedback strong{font-size:12px}
+.math-feedback p{margin:5px 0 0;font-size:11px;line-height:1.65}
+.feedback-correct{border-color:#4b745a;background:rgba(38,93,59,.13)}
+.feedback-correct strong{color:#a6d5b5}
+.feedback-wrong{border-color:#805247;background:rgba(112,48,38,.13)}
+.feedback-wrong strong{color:#e6aa98}
+.math-question-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:17px}
+.math-question-actions>span{color:var(--muted);font-size:10px}
+.math-result-hero{text-align:center}
+.math-result-score{margin:12px 0 0;font-size:58px;font-weight:750;letter-spacing:-.06em}
+.math-result-score small{font-size:22px;color:var(--muted)}
+.math-result-hero h2{margin:0 0 7px;font-size:20px}
+.math-result-hero p{margin:0 auto}
+.math-result-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:17px}
+.math-missed-topics{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.math-review-list,.math-history-list{display:grid;gap:8px}
+.math-review-row,.math-history-list article{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--surface2)}
+.math-review-row>div:last-child{min-width:0}
+.math-review-row b,.math-review-row p,.math-review-row small{display:block}
+.math-review-row b{font-size:11px}
+.math-review-row p{margin:4px 0;color:var(--muted);font-size:10px}
+.math-review-row small{color:var(--muted);font-size:9px}
+.math-review-status{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border:1px solid var(--border);border-radius:50%;font-weight:750}
+.math-review-status.ok{color:#a6d5b5;border-color:#4b745a}
+.math-review-status.no{color:#e6aa98;border-color:#805247}
+.math-trail-group{margin:16px 0 22px}
+.math-trail-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.math-trail-heading h2{margin:0;font-size:16px}
+.math-trail-heading span{color:var(--muted);font-size:10px}
+.math-topic-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.math-topic-card{display:flex;gap:12px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+.math-topic-number{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border:1px solid #766343;border-radius:8px;color:var(--gold);font-size:10px;font-weight:700}
+.math-topic-content{min-width:0;flex:1}
+.math-topic-content>small{color:var(--gold);font-size:8px;letter-spacing:.12em}
+.math-topic-content h3{margin:4px 0;font-size:12px}
+.math-topic-content p{min-height:34px;margin:0 0 9px;color:var(--muted);font-size:10px;line-height:1.5}
+.math-topic-content select{width:100%;padding:8px;border:1px solid var(--border);border-radius:7px;background:#0c1726;color:var(--text);font-size:10px}
+.math-lesson-hero h2{margin:7px 0;font-size:25px}
+.math-priority-list{display:grid;gap:12px;padding-left:20px}
+.math-priority-list li{padding-left:3px}
+.math-priority-list b,.math-priority-list span{display:block}
+.math-priority-list b{font-size:12px}
+.math-priority-list span{margin-top:3px;color:var(--muted);font-size:10px}
+.math-worked-example{display:grid;gap:8px;margin:17px 0;padding:15px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);font-size:17px}
+.math-worked-example p,.math-worked-example span{margin:0;color:var(--text)}
+.math-worked-example strong{color:var(--gold);font-size:25px}
+.math-check-panel>b{display:block;margin:8px 0;font-size:19px}
+.math-check-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.math-history-list article{justify-content:space-between}
+.math-history-list article small,.math-history-list article b{display:block}
+.math-history-list article small{margin-bottom:4px;color:var(--muted);font-size:9px}
+.math-history-list article b{font-size:12px}
+.math-empty{padding:25px;border:1px dashed var(--border);border-radius:10px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:850px){.math-home-grid,.math-lesson-grid,.math-topic-grid{grid-template-columns:1fr}.math-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.math-page-header .header-actions{display:flex;flex-wrap:wrap}.math-tabs{gap:3px}.math-tabs button{padding:8px 9px;font-size:10px}.math-metrics{gap:7px}.math-metrics article{padding:11px}.math-metrics strong{font-size:20px}.math-start-card,.math-last-result{align-items:flex-start;flex-direction:column;padding:18px}.math-start-card .button,.math-last-result .button{width:100%}.math-options{grid-template-columns:1fr}.math-question-panel{padding:15px}.math-question-panel h2{font-size:17px}.math-question-top{flex-direction:column;gap:5px}.math-question-actions{align-items:flex-start;flex-direction:column}.math-question-actions .button{width:100%}.math-result-score{font-size:48px}.math-question-panel .math-option{min-height:43px}.math-review-row{align-items:flex-start}.math-check-options{grid-template-columns:1fr 1fr}.math-topic-card{padding:12px}}

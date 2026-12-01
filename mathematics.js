@@ -138,7 +138,7 @@
       return;
     }
     if (attempt.finished) { renderResult(attempt); return; }
-    const index = attempt.answers.length;
+    const index = attempt.feedbackPending ? attempt.answers.length - 1 : attempt.answers.length;
     const q = questions[index];
     if (!q) { finishAttempt(attempt); renderResult(attempt); return; }
     const answer = attempt.answers[index];
@@ -157,7 +157,7 @@
     shell("DIAGNÓSTICO · QUESTÃO "+(index+1),"Avaliação de fundamentos","A resposta é corrigida imediatamente; a próxima questão só aparece depois de você ler a explicação.",body,button("exit-diagnostic","Sair da avaliação"));
   }
   function startAttempt() {
-    currentAttempt = {id:"math-"+Date.now(),date:today(),createdAt:new Date().toISOString(),answers:[],finished:false};
+    currentAttempt = {id:"math-"+Date.now(),date:today(),createdAt:new Date().toISOString(),answers:[],finished:false,feedbackPending:false};
     db.attempts.push(currentAttempt);
     save();
     renderDiagnostic();
@@ -262,14 +262,15 @@
       const selected = Number(option.dataset.mathAnswer);
       if (!Number.isInteger(selected) || selected<0 || selected>=question.options.length) return;
       attempt.answers.push({selected:selected,correct:selected===question.answer,answeredAt:new Date().toISOString()});
+      attempt.feedbackPending=true;
       currentAttempt=attempt;save();renderDiagnostic();return;
     }
     const lessonOption = event.target.closest("[data-lesson-answer]");
     if (lessonOption) {
       const feedback=document.getElementById("mathLessonFeedback");
-      const correct=Number(lessonOption.dataset.lessonAnswer)===1;
+      const correct=Number(lessonOption.dataset.lessonAnswer)===0;
       if(feedback)feedback.innerHTML='<div class="math-feedback '+(correct?"feedback-correct":"feedback-wrong")+'"><strong>'+(correct?"Correto.":"Não é essa a resposta.")+'</strong><p>Resolva primeiro 8 ÷ 2 = 4; depois 4 × 3 = 12; por fim, 30 − 12 = 18. Alternativa A.</p></div>';
-      document.querySelectorAll("[data-lesson-answer]").forEach(function (button) { button.disabled=true;if(Number(button.dataset.lessonAnswer)===1)button.classList.add("is-correct");else if(button===lessonOption)button.classList.add("is-wrong");});
+      document.querySelectorAll("[data-lesson-answer]").forEach(function (button) { button.disabled=true;if(Number(button.dataset.lessonAnswer)===0)button.classList.add("is-correct");else if(button===lessonOption)button.classList.add("is-wrong");});
       return;
     }
     const action = event.target.closest("[data-math-action]");
@@ -279,6 +280,7 @@
     if(name==="next-question"){
       const attempt=currentAttempt||db.attempts.find(function(a){return !a.finished;});
       if(!attempt)return;
+      attempt.feedbackPending=false;
       if(attempt.answers.length===questions.length){finishAttempt(attempt);renderResult(attempt);}
       else renderDiagnostic();
       return;

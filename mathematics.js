@@ -177,7 +177,7 @@
     wrong.forEach(function (item) { missed[item.question.topic]=(missed[item.question.topic]||0)+1; });
     const weak = Object.keys(missed);
     const recommendations = weak.length ? '<section class="math-panel"><h2>Assuntos que merecem verificação</h2><p>Um erro isolado é um sinal, não prova definitiva de falta de domínio. Reteste cada assunto com questões diferentes antes de concluir que existe uma lacuna consolidada.</p><div class="math-missed-topics">'+weak.map(function (topic) { return '<span>'+esc(topic)+' · '+missed[topic]+' erro(s)</span>'; }).join("")+'</div></section>' : '<section class="math-panel"><h2>Nenhum erro nesta bateria</h2><p>Isso é um bom sinal inicial, mas ainda será necessário testar retenção e questões com maior complexidade.</p></section>';
-    const details = '<section class="math-panel"><h2>Revisão das respostas</h2><div class="math-review-list">'+attempt.answers.map(function (item,i) { const q=questions[i];return '<article class="math-review-row"><div class="math-review-status '+(item.correct?"ok":"no")+'">'+(item.correct?"✓":"×")+'</div><div><b>Q'+(i+1)+' · '+esc(q.topic)+'</b><p>'+esc(q.prompt)+'</p><small>Sua resposta: '+String.fromCharCode(65+item.selected)+' · Gabarito: '+String.fromCharCode(65+q.answer)+'</small></div></article>'; }).join("")+'</div></section>';
+    const details = '<section class="math-panel"><h2>Revisão das respostas</h2><div class="math-review-list">'+attempt.answers.map(function (item,i) { const q=questions[i];return '<article class="math-review-row"><div class="math-review-status '+(item.correct?"ok":"no")+'">'+(item.correct?"✓":"×")+'</div><div><b>Q'+(i+1)+' · '+esc(q.topic)+'</b><p>'+esc(q.prompt)+'</p><small>Sua resposta: '+String.fromCharCode(65+item.selected)+' ('+esc(q.options[item.selected])+') · Correta: '+String.fromCharCode(65+q.answer)+' ('+esc(q.options[q.answer])+')</small></div></article>'; }).join("")+'</div></section>';
     const body = '<section class="math-result-hero"><span class="math-kicker">RESULTADO REGISTRADO · '+dateLabel(attempt.date)+'</span><div class="math-result-score">'+correct+'<small> / '+questions.length+'</small></div><h2>'+pct+'% de aproveitamento</h2><p>Resultado de triagem. A próxima etapa será definida pela análise dos erros e por uma bateria de confirmação.</p><div class="math-result-actions">'+button("start-diagnostic","Refazer diagnóstico","primary")+' '+button("open-trail","Consultar trilha","secondary")+'</div></section>'+recommendations+details;
     shell("DIAGNÓSTICO CONCLUÍDO","Seu resultado","Confira os assuntos que precisam de investigação e revise cada alternativa.",body);
   }
@@ -303,6 +303,7 @@
     if(!trail[index])return;
     db.topics[trail[index][0]]=select.value;
     save();
+    renderTrail();
     toast("Situação do conteúdo atualizada.");
   });
   document.addEventListener("click",function (event) {

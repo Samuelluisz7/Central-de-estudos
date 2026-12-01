@@ -1,317 +1,172 @@
 (function () {
-  "use strict";
-
-  const KEY = "central-estudos-matematica-v1";
-  const root = document.getElementById("pageRoot");
-  const questions = [
-    {topic:"Operações fundamentais",level:"Básico",prompt:"Calcule: 20 − 12 ÷ 3.",options:["8","16","4","12","24"],answer:1,explain:"A divisão vem antes da subtração: 12 ÷ 3 = 4. Depois, 20 − 4 = 16.",skill:"Ordem das operações"},
-    {topic:"Operações fundamentais",level:"Básico",prompt:"Qual é o valor de 5 + 3 × 4 − 6?",options:["26","14","11","20","32"],answer:2,explain:"Primeiro a multiplicação: 3 × 4 = 12. Depois, da esquerda para a direita: 5 + 12 − 6 = 11.",skill:"Ordem das operações"},
-    {topic:"Números decimais",level:"Básico",prompt:"O resultado de 2,5 × 0,4 é:",options:["10","1","0,1","0,9","100"],answer:1,explain:"Ignore as vírgulas por um instante: 25 × 4 = 100. Há duas casas decimais ao todo; portanto, o resultado é 1,00.",skill:"Multiplicação de decimais"},
-    {topic:"Frações",level:"Básico",prompt:"Qual é o resultado de 3/4 + 1/2?",options:["4/6","5/4","1/4","3/8","2/6"],answer:1,explain:"Use denominadores iguais: 1/2 = 2/4. Então 3/4 + 2/4 = 5/4.",skill:"Adição de frações"},
-    {topic:"Frações",level:"Básico",prompt:"Quanto corresponde a 2/3 de 90?",options:["30","45","50","60","75"],answer:3,explain:"Divida 90 pelo denominador 3: 90 ÷ 3 = 30. Multiplique pelo numerador 2: 30 × 2 = 60.",skill:"Fração de uma quantidade"},
-    {topic:"Divisibilidade",level:"Básico",prompt:"O número 378 é divisível por quais dos números abaixo?",options:["2 e 5","3 e 9","2, 3 e 9","3 e 5","Apenas 9"],answer:2,explain:"378 termina em 8, então é divisível por 2. A soma dos algarismos é 3 + 7 + 8 = 18, então é divisível por 3 e por 9. Não termina em 0 ou 5.",skill:"Critérios de divisibilidade"},
-    {topic:"MMC e MDC",level:"Básico",prompt:"Qual é o mínimo múltiplo comum (MMC) de 12 e 18?",options:["6","18","36","72","216"],answer:2,explain:"Múltiplos de 12: 12, 24, 36... Múltiplos de 18: 18, 36... O primeiro múltiplo positivo comum é 36.",skill:"MMC"},
-    {topic:"Razão e proporção",level:"Intermediário",prompt:"Uma quantia de R$ 250 será dividida na razão 2:3. Qual será a maior parte?",options:["R$ 100","R$ 125","R$ 150","R$ 160","R$ 200"],answer:2,explain:"A razão tem 2 + 3 = 5 partes. Cada parte vale 250 ÷ 5 = R$ 50. A maior parte corresponde a 3 × 50 = R$ 150.",skill:"Divisão proporcional"},
-    {topic:"Regra de três",level:"Intermediário",prompt:"Quatro cadernos custam R$ 28. Mantido o mesmo preço por unidade, quanto custam sete cadernos?",options:["R$ 35","R$ 42","R$ 49","R$ 56","R$ 63"],answer:2,explain:"O preço unitário é 28 ÷ 4 = R$ 7. Para sete cadernos: 7 × 7 = R$ 49. As grandezas são diretamente proporcionais.",skill:"Proporcionalidade direta"},
-    {topic:"Regra de três",level:"Intermediário",prompt:"Seis trabalhadores concluem um serviço em 10 dias. No mesmo ritmo, em quantos dias 12 trabalhadores concluem o serviço?",options:["2 dias","3 dias","5 dias","10 dias","20 dias"],answer:2,explain:"O número de trabalhadores dobrou. Para o mesmo serviço, o tempo cai pela metade: 10 ÷ 2 = 5 dias. As grandezas são inversamente proporcionais.",skill:"Proporcionalidade inversa"},
-    {topic:"Porcentagem",level:"Intermediário",prompt:"Um produto custa R$ 200 e recebe desconto de 15%. Qual é o preço final?",options:["R$ 150","R$ 160","R$ 170","R$ 175","R$ 185"],answer:2,explain:"15% de 200 = 0,15 × 200 = R$ 30. Subtraia o desconto do preço original: 200 − 30 = R$ 170.",skill:"Desconto percentual"},
-    {topic:"Juros simples",level:"Intermediário",prompt:"R$ 1.000 são aplicados a juros simples de 2% ao mês durante 5 meses. Qual é o montante ao final?",options:["R$ 1.020","R$ 1.050","R$ 1.100","R$ 1.200","R$ 1.250"],answer:2,explain:"Em juros simples, o juro mensal é calculado sobre o capital inicial: 2% de 1.000 = R$ 20. Em cinco meses: 5 × 20 = R$ 100 de juros. Montante: R$ 1.100.",skill:"Juros simples"},
-    {topic:"Potenciação",level:"Básico",prompt:"Qual é o resultado de 2³ × 2²?",options:["16","24","32","64","128"],answer:2,explain:"Na multiplicação de potências de mesma base, somam-se os expoentes: 2³ × 2² = 2⁵ = 32.",skill:"Propriedades das potências"},
-    {topic:"Equações",level:"Básico",prompt:"Qual é a solução da equação 3x + 5 = 20?",options:["3","4","5","6","8"],answer:2,explain:"Subtraia 5 dos dois lados: 3x = 15. Divida os dois lados por 3: x = 5.",skill:"Equação do primeiro grau"},
-    {topic:"Lógica proposicional",level:"Intermediário",prompt:"Qual é a negação lógica de: “Todos os técnicos compareceram”?",options:["Nenhum técnico compareceu.","Todos os técnicos faltaram.","Pelo menos um técnico não compareceu.","Apenas um técnico compareceu.","Alguns técnicos compareceram."],answer:2,explain:"A negação de uma afirmação universal (“todos”) é existencial: basta existir pelo menos um técnico que não compareceu.",skill:"Negação de proposição universal"}
-  ];
-
-  const trail = [
-    ["Operações fundamentais","Ordem das operações, números inteiros, sinais e cálculos com as quatro operações.","Aritmética"],
-    ["Frações: significado e equivalência","Numerador, denominador, frações equivalentes, comparação e simplificação.","Aritmética"],
-    ["Operações com frações","Adição, subtração, multiplicação e divisão de frações.","Aritmética"],
-    ["Números decimais","Leitura, comparação e operações com números decimais.","Aritmética"],
-    ["Divisibilidade","Múltiplos, divisores e critérios de divisibilidade.","Aritmética"],
-    ["MMC e MDC","Decomposição em fatores primos e problemas de aplicação.","Aritmética"],
-    ["Razão e proporção","Comparação entre grandezas, escalas e divisão proporcional.","Proporcionalidade"],
-    ["Regra de três simples e composta","Grandezas diretas e inversas; organização dos dados antes do cálculo.","Proporcionalidade"],
-    ["Porcentagem","Taxas, aumentos, descontos e variações sucessivas.","Matemática financeira"],
-    ["Juros simples e compostos","Capital, taxa, prazo, juros e montante.","Matemática financeira"],
-    ["Potenciação e radiciação","Propriedades das potências, raízes e simplificação.","Álgebra"],
-    ["Expressões algébricas","Variáveis, termos, redução e substituição de valores.","Álgebra"],
-    ["Equações e sistemas","Equações do primeiro grau, sistemas e interpretação de incógnitas.","Álgebra"],
-    ["Funções","Relações entre variáveis, domínio, imagem, gráficos e lei de formação.","Álgebra"],
-    ["Sequências e padrões","Regularidades, progressões e identificação de regras.","Raciocínio lógico"],
-    ["Grandezas e medidas","Unidades, conversões, perímetro, área, volume e escalas.","Matemática aplicada"],
-    ["Geometria básica","Ângulos, polígonos, triângulos, circunferência e sólidos.","Geometria"],
-    ["Estatística e probabilidade","Tabelas, gráficos, média, mediana, moda e eventos.","Estatística"],
-    ["Proposições e conectivos lógicos","Proposições, valor lógico, negação, conjunção, disjunção e condicional.","Lógica"],
-    ["Tabelas-verdade e equivalências","Construção de tabelas, equivalências e leis de negação.","Lógica"],
-    ["Argumentação e problemas lógicos","Validade de argumentos, dedução, análise de condições e problemas.","Lógica"]
-  ];
-
-  const seed = {version:1, topics:{}, attempts:[]};
-  let db = load();
-  let currentView = "home";
-  let currentAttempt = null;
-
-  function load() {
-    try {
-      const data = JSON.parse(localStorage.getItem(KEY) || "null");
-      return Object.assign({}, JSON.parse(JSON.stringify(seed)), data || {});
-    } catch (error) {
-      return JSON.parse(JSON.stringify(seed));
-    }
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(db)); return true; }
-    catch (error) { toast("Não foi possível salvar os dados. Exporte um backup e libere espaço no navegador."); return false; }
-  }
-  function esc(value) {
-    return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
-    });
-  }
-  function today() {
-    const d = new Date();
-    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  }
-  function dateLabel(value) {
-    return value ? new Date(value+"T12:00:00").toLocaleDateString("pt-BR") : "—";
-  }
-  function toast(message) {
-    const area = document.getElementById("toastArea");
-    if (!area) return;
-    const item = document.createElement("div");
-    item.className = "toast";
-    item.textContent = message;
-    area.appendChild(item);
-    setTimeout(function () { item.remove(); }, 2600);
-  }
-  function activeNav() {
-    document.querySelectorAll(".navigation .nav-item").forEach(function (item) {
-      item.classList.toggle("active", item.id === "mathWorkspace");
-    });
-  }
-  function button(action,label,kind) {
-    return '<button class="button button-'+(kind || "secondary")+'" data-math-action="'+action+'">'+label+'</button>';
-  }
-  function heading(kicker,title,description,actions) {
-    return '<div class="page-header math-page-header"><div><div class="eyebrow">'+esc(kicker)+'</div><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p></div><div class="header-actions">'+(actions || "")+'</div></div>';
-  }
-  function metrics() {
-    const attempts = db.attempts.filter(function (item) { return item.finished; });
-    const latest = attempts.length ? attempts[attempts.length-1] : null;
-    const answered = latest ? latest.answers.length : 0;
-    const correct = latest ? latest.answers.filter(function (a) { return a.correct; }).length : 0;
-    const mastered = trail.filter(function (item) { return db.topics[item[0]] === "mastered"; }).length;
-    return {attempts:attempts.length,latest:latest,answered:answered,correct:correct,mastered:mastered};
-  }
-  function tabs() {
-    const items = [["home","Painel"],["diagnostic","Diagnóstico"],["trail","Trilha de conteúdos"],["lesson","Primeira aula"],["history","Histórico"]];
-    return '<div class="math-tabs">'+items.map(function (item) {
-      return '<button data-math-tab="'+item[0]+'" class="'+(currentView===item[0]?"active":"")+'">'+item[1]+'</button>';
-    }).join("")+'</div>';
-  }
-  function shell(kicker,title,description,body,actions) {
-    root.innerHTML = '<div class="math-workspace">'+heading(kicker,title,description,actions)+tabs()+body+'</div>';
-    activeNav();
-  }
-  function renderHome() {
-    currentView = "home";
-    const m = metrics();
-    const pending = db.attempts.find(function (item) { return !item.finished; });
-    const accuracy = m.latest ? Math.round(m.correct/questions.length*100) : null;
-    const last = pending ? '<div class="math-start-card"><div><span class="math-kicker">AVALIAÇÃO EM ANDAMENTO</span><h2>Continue seu diagnóstico.</h2><p>Há '+pending.answers.length+' de '+questions.length+' questões respondidas. Seu progresso foi salvo neste navegador.</p></div>'+button("continue-diagnostic","Continuar avaliação","primary")+'</div>' :
-      m.latest ? '<div class="math-last-result"><div><small>ÚLTIMA AVALIAÇÃO · '+dateLabel(m.latest.date)+'</small><strong>'+m.correct+' / '+questions.length+' acertos</strong><p>'+accuracy+'% de aproveitamento. Resultado de triagem, não certificado de domínio.</p></div>'+button("view-result","Ver análise","primary")+' '+button("start-diagnostic","Nova avaliação","secondary")+'</div>' :
-      '<div class="math-start-card"><div><span class="math-kicker">PONTO DE PARTIDA</span><h2>Descubra onde a base precisa ser reforçada.</h2><p>São 15 questões com correção assim que você marca a alternativa. O teste não tem cronômetro.</p></div>'+button("start-diagnostic","Iniciar diagnóstico","primary")+'</div>';
-    let body = '<div class="math-metrics"><article><small>Avaliações concluídas</small><strong>'+m.attempts+'</strong><span>Histórico salvo neste navegador</span></article><article><small>Último desempenho</small><strong>'+(accuracy===null?"—":accuracy+"%")+'</strong><span>'+(m.latest?m.correct+" de "+questions.length+" acertos":"Ainda sem resultado")+'</span></article><article><small>Conteúdos dominados</small><strong>'+m.mastered+' / '+trail.length+'</strong><span>Marcados manualmente na trilha</span></article></div>';
-    body += last;
-    body += '<div class="math-home-grid"><section class="math-panel"><div class="math-section-title"><div><span class="math-kicker">SEQUÊNCIA DE ESTUDO</span><h2>Comece pela estrutura</h2><p>Os conteúdos seguem pré-requisitos: primeiro cálculo e representação numérica, depois proporcionalidade, álgebra e lógica.</p></div></div><ol class="math-roadmap"><li><b>Base aritmética</b><span>Operações, frações, decimais, divisibilidade, MMC e MDC.</span></li><li><b>Relações entre grandezas</b><span>Razão, proporção, regra de três e porcentagem.</span></li><li><b>Generalização</b><span>Potências, expressões, equações e funções.</span></li><li><b>Raciocínio e análise</b><span>Sequências, geometria, estatística, probabilidade e lógica.</span></li></ol></section><section class="math-panel"><div class="math-section-title"><div><span class="math-kicker">PRIMEIRA ETAPA</span><h2>Operações fundamentais</h2><p>A primeira aula organiza a ordem de resolução de expressões numéricas.</p></div></div><p class="math-panel-note">Não avance por ter assistido à explicação. Você precisa resolver questões e explicar por que a ordem escolhida é válida.</p>'+button("open-lesson","Abrir primeira aula","secondary")+' '+button("open-trail","Ver trilha completa","secondary")+'</section></div>';
-    body += '<p class="math-storage-note">Os resultados ficam salvos no armazenamento local do navegador. Use “Exportar dados” para manter uma cópia de segurança.</p>';
-    shell("MATEMÁTICA E RACIOCÍNIO LÓGICO","Base para concursos de nível médio e técnico","Diagnóstico, fundamentos, questões com correção imediata e acompanhamento das lacunas.",body,button("export","Exportar dados"));
-  }
-  function renderDiagnostic() {
-    currentView = "diagnostic";
-    const attempt = currentAttempt || db.attempts.find(function (item) { return !item.finished; });
-    if (!attempt) {
-      const m = metrics();
-      const last = m.latest;
-      const intro = '<section class="math-panel math-diagnostic-intro"><span class="math-kicker">AVALIAÇÃO DE ENTRADA</span><h2>Diagnóstico de fundamentos</h2><p>15 questões objetivas. Ao marcar uma alternativa, você verá imediatamente se acertou e por quê. O objetivo é localizar conteúdos que precisam de revisão, não medir velocidade.</p><div class="math-test-meta"><span>15 questões</span><span>Alternativas A–E</span><span>Sem consulta</span><span>Sem cronômetro</span></div>'+button("start-diagnostic","Começar avaliação","primary")+(last?' <button class="button button-secondary" data-math-action="view-result">Ver último resultado</button>':"")+'</section>';
-      shell("DIAGNÓSTICO","Avaliação de fundamentos","Resolva individualmente. A explicação aparece somente depois da sua escolha.",intro);
-      return;
-    }
-    if (attempt.finished) { renderResult(attempt); return; }
-    const index = attempt.feedbackPending ? attempt.answers.length - 1 : attempt.answers.length;
-    const q = questions[index];
-    if (!q) { finishAttempt(attempt); renderResult(attempt); return; }
-    const answer = attempt.answers[index];
-    const progress = Math.round(attempt.answers.length/questions.length*100);
-    let choices = q.options.map(function (option,i) {
-      const chosen = answer && answer.selected===i;
-      const correct = answer && q.answer===i;
-      const cls = answer ? (correct?"is-correct":chosen?"is-wrong":"") : "";
-      return '<button class="math-option '+cls+'" data-math-answer="'+i+'" '+(answer?"disabled":"")+'><span class="math-option-letter">'+String.fromCharCode(65+i)+'</span><span>'+esc(option)+'</span>'+(answer&&correct?'<b class="math-option-mark">Correta</b>':answer&&chosen?'<b class="math-option-mark">Sua escolha</b>':"")+'</button>';
-    }).join("");
-    let feedback = "";
-    if (answer) {
-      feedback = '<div class="math-feedback '+(answer.correct?"feedback-correct":"feedback-wrong")+'"><strong>'+(answer.correct?"Resposta correta.":"Resposta incorreta.")+'</strong><p>'+esc(q.explain)+'</p></div>';
-    }
-    const body = '<section class="math-question-panel"><div class="math-question-top"><span>QUESTÃO '+(index+1)+' DE '+questions.length+'</span><span>'+esc(q.topic)+' · '+esc(q.level)+'</span></div><div class="math-progress"><span style="width:'+progress+'%"></span></div><h2>'+esc(q.prompt)+'</h2><div class="math-options">'+choices+'</div>'+feedback+'<div class="math-question-actions"><span>'+(answer?"Correção exibida. Continue quando estiver pronto.":"Escolha uma alternativa para receber a correção.")+'</span>'+(answer?button("next-question",index===questions.length-1?"Ver resultado":"Próxima questão","primary"):"")+'</div></section>';
-    shell("DIAGNÓSTICO · QUESTÃO "+(index+1),"Avaliação de fundamentos","A resposta é corrigida imediatamente; a próxima questão só aparece depois de você ler a explicação.",body,button("exit-diagnostic","Sair da avaliação"));
-  }
-  function startAttempt() {
-    currentAttempt = {id:"math-"+Date.now(),date:today(),createdAt:new Date().toISOString(),answers:[],finished:false,feedbackPending:false};
-    db.attempts.push(currentAttempt);
-    save();
-    renderDiagnostic();
-  }
-  function finishAttempt(attempt) {
-    attempt.finished = true;
-    attempt.completedAt = new Date().toISOString();
-    attempt.score = attempt.answers.filter(function (item) { return item.correct; }).length;
-    currentAttempt = attempt;
-    save();
-  }
-  function renderResult(attempt) {
-    currentView = "diagnostic";
-    const correct = attempt.answers.filter(function (item) { return item.correct; }).length;
-    const wrong = attempt.answers.map(function (item,i) { return {answer:item,question:questions[i],number:i+1}; }).filter(function (item) { return !item.answer.correct; });
-    const pct = Math.round(correct/questions.length*100);
-    const missed = {};
-    wrong.forEach(function (item) { missed[item.question.topic]=(missed[item.question.topic]||0)+1; });
-    const weak = Object.keys(missed);
-    const recommendations = weak.length ? '<section class="math-panel"><h2>Assuntos que merecem verificação</h2><p>Um erro isolado é um sinal, não prova definitiva de falta de domínio. Reteste cada assunto com questões diferentes antes de concluir que existe uma lacuna consolidada.</p><div class="math-missed-topics">'+weak.map(function (topic) { return '<span>'+esc(topic)+' · '+missed[topic]+' erro(s)</span>'; }).join("")+'</div></section>' : '<section class="math-panel"><h2>Nenhum erro nesta bateria</h2><p>Isso é um bom sinal inicial, mas ainda será necessário testar retenção e questões com maior complexidade.</p></section>';
-    const details = '<section class="math-panel"><h2>Revisão das respostas</h2><div class="math-review-list">'+attempt.answers.map(function (item,i) { const q=questions[i];return '<article class="math-review-row"><div class="math-review-status '+(item.correct?"ok":"no")+'">'+(item.correct?"✓":"×")+'</div><div><b>Q'+(i+1)+' · '+esc(q.topic)+'</b><p>'+esc(q.prompt)+'</p><small>Sua resposta: '+String.fromCharCode(65+item.selected)+' ('+esc(q.options[item.selected])+') · Correta: '+String.fromCharCode(65+q.answer)+' ('+esc(q.options[q.answer])+')</small></div></article>'; }).join("")+'</div></section>';
-    const body = '<section class="math-result-hero"><span class="math-kicker">RESULTADO REGISTRADO · '+dateLabel(attempt.date)+'</span><div class="math-result-score">'+correct+'<small> / '+questions.length+'</small></div><h2>'+pct+'% de aproveitamento</h2><p>Resultado de triagem. A próxima etapa será definida pela análise dos erros e por uma bateria de confirmação.</p><div class="math-result-actions">'+button("start-diagnostic","Refazer diagnóstico","primary")+' '+button("open-trail","Consultar trilha","secondary")+'</div></section>'+recommendations+details;
-    shell("DIAGNÓSTICO CONCLUÍDO","Seu resultado","Confira os assuntos que precisam de investigação e revise cada alternativa.",body);
-  }
-  function renderTrail() {
-    currentView = "trail";
-    const groups = [];
-    trail.forEach(function (topic,i) {
-      const key = topic[2];
-      let group = groups.find(function (item) { return item.name===key; });
-      if (!group) { group={name:key,items:[]};groups.push(group); }
-      group.items.push({name:topic[0],description:topic[1],index:i});
-    });
-    const body = groups.map(function (group) {
-      return '<section class="math-trail-group"><div class="math-trail-heading"><h2>'+esc(group.name)+'</h2><span>'+group.items.filter(function (item) { return db.topics[item.name]==="mastered"; }).length+' / '+group.items.length+' dominados</span></div><div class="math-topic-grid">'+group.items.map(function (item) {
-        const status = db.topics[item.name] || "not_started";
-        const statusLabel = ({not_started:"Não iniciado",in_progress:"Em estudo",review:"Revisar",mastered:"Dominado"})[status];
-        return '<article class="math-topic-card"><div class="math-topic-number">'+String(item.index+1).padStart(2,"0")+'</div><div class="math-topic-content"><small>ETAPA '+(item.index+1)+'</small><h3>'+esc(item.name)+'</h3><p>'+esc(item.description)+'</p><select data-math-topic="'+item.index+'" aria-label="Situação de '+esc(item.name)+'"><option value="not_started" '+(status==="not_started"?"selected":"")+'>Não iniciado</option><option value="in_progress" '+(status==="in_progress"?"selected":"")+'>Em estudo</option><option value="review" '+(status==="review"?"selected":"")+'>Revisar</option><option value="mastered" '+(status==="mastered"?"selected":"")+'>Dominado</option></select></div></article>';
-      }).join("")+'</div></section>';
-    }).join("");
-    shell("MAPA DE CONTEÚDOS","Trilha de fundamentos","A sequência respeita pré-requisitos. Marque o estado de cada tópico conforme as evidências de estudo e resolução.",body,button("export","Exportar dados"));
-  }
-  function renderLesson() {
-    currentView = "lesson";
-    const body = '<section class="math-lesson-hero"><span class="math-kicker">AULA 01 · ARITMÉTICA</span><h2>Ordem das operações</h2><p>Uma expressão numérica não deve ser resolvida na ordem em que os símbolos aparecem. Existe uma convenção para que pessoas diferentes obtenham o mesmo resultado.</p></section><div class="math-lesson-grid"><section class="math-panel"><h3>Sequência de prioridade</h3><ol class="math-priority-list"><li><b>Parênteses, colchetes e chaves</b><span>Resolva primeiro o que está agrupado.</span></li><li><b>Potenciação e radiciação</b><span>Depois, potências e raízes.</span></li><li><b>Multiplicação e divisão</b><span>Têm a mesma prioridade: resolva da esquerda para a direita.</span></li><li><b>Adição e subtração</b><span>Também têm a mesma prioridade: resolva da esquerda para a direita.</span></li></ol></section><section class="math-panel"><h3>Exemplo resolvido</h3><div class="math-worked-example"><p>18 + 6 ÷ 3 × 2</p><span>18 + 2 × 2</span><span>18 + 4</span><strong>22</strong></div><p class="math-panel-note">Divisão e multiplicação têm a mesma prioridade. Por isso, primeiro fazemos 6 ÷ 3 e depois multiplicamos por 2.</p></section></div><section class="math-panel math-check-panel"><h3>Verificação rápida</h3><p>Antes de avançar, tente esta expressão sem consultar a explicação:</p><b>30 − 8 ÷ 2 × 3</b><div class="math-check-options">'+["18","24","27","33"].map(function (option,i) { return '<button class="math-option" data-lesson-answer="'+i+'"><span class="math-option-letter">'+String.fromCharCode(65+i)+'</span><span>'+option+'</span></button>'; }).join("")+'</div><div id="mathLessonFeedback" aria-live="polite"></div></section>';
-    shell("PRIMEIRA AULA","Operações fundamentais","Começamos pela regra que organiza a resolução de expressões numéricas.",body,button("open-diagnostic","Fazer diagnóstico"));
-  }
-  function renderHistory() {
-    currentView = "history";
-    const list = db.attempts.slice().reverse();
-    const body = list.length ? '<div class="math-history-list">'+list.map(function (attempt) {
-      const score = attempt.finished ? attempt.answers.filter(function (a) { return a.correct; }).length : attempt.answers.length;
-      const done = attempt.finished ? "Concluída" : "Em andamento";
-      return '<article><div><small>'+dateLabel(attempt.date)+' · '+done+'</small><b>'+score+' / '+questions.length+' '+(attempt.finished?"acertos":"respondidas")+'</b></div><button class="button button-secondary" data-math-attempt="'+esc(attempt.id)+'">Abrir</button></article>';
-    }).join("")+'</div>' : '<div class="math-empty">Nenhuma avaliação registrada.</div>';
-    shell("REGISTROS","Histórico de diagnósticos","As tentativas anteriores permanecem salvas neste navegador.",body,button("start-diagnostic","Nova avaliação","primary"));
-  }
-  function exportData() {
-    const payload = {app:"Central de Estudos — Matemática",version:1,exportedAt:new Date().toISOString(),data:db};
-    const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href=url;a.download="central-estudos-matematica-backup-"+today()+".json";a.click();
-    URL.revokeObjectURL(url);
-    toast("Backup de Matemática exportado.");
-  }
-  function render(view) {
-    if (view==="home") renderHome();
-    else if (view==="diagnostic") renderDiagnostic();
-    else if (view==="trail") renderTrail();
-    else if (view==="lesson") renderLesson();
-    else if (view==="history") renderHistory();
-  }
-  function installNav() {
-    const nav = document.querySelector(".navigation");
-    if (!nav || document.getElementById("mathWorkspace")) return;
-    const separator = document.createElement("div");
-    separator.className = "sidebar-caption";
-    separator.textContent = "PREPARAÇÃO PARA CONCURSOS";
-    const item = document.createElement("button");
-    item.className = "nav-item";
-    item.id = "mathWorkspace";
-    item.dataset.advancedView = "mathematics";
-    item.innerHTML = '<span class="nav-icon">∑</span><span>Matemática e lógica</span>';
-    item.addEventListener("click",function () { currentAttempt = db.attempts.find(function (a) { return !a.finished; }) || null; render("home"); });
-    nav.appendChild(separator);
-    nav.appendChild(item);
-  }
-  if (!root) return;
-  installNav();
-  if (location.hash.indexOf("advanced:mathematics")===0 || location.search.indexOf("area=matematica")!==-1) render("home");
-  document.addEventListener("click",function (event) {
-    const tab = event.target.closest("[data-math-tab]");
-    if (tab) { render(tab.dataset.mathTab); return; }
-    const option = event.target.closest("[data-math-answer]");
-    if (option) {
-      const attempt = currentAttempt || db.attempts.find(function (a) { return !a.finished; });
-      if (!attempt) return;
-      const index = attempt.answers.length;
-      const question = questions[index];
-      if (!question) return;
-      const selected = Number(option.dataset.mathAnswer);
-      if (!Number.isInteger(selected) || selected<0 || selected>=question.options.length) return;
-      attempt.answers.push({selected:selected,correct:selected===question.answer,answeredAt:new Date().toISOString()});
-      attempt.feedbackPending=true;
-      currentAttempt=attempt;save();renderDiagnostic();return;
-    }
-    const lessonOption = event.target.closest("[data-lesson-answer]");
-    if (lessonOption) {
-      const feedback=document.getElementById("mathLessonFeedback");
-      const correct=Number(lessonOption.dataset.lessonAnswer)===0;
-      if(feedback)feedback.innerHTML='<div class="math-feedback '+(correct?"feedback-correct":"feedback-wrong")+'"><strong>'+(correct?"Correto.":"Não é essa a resposta.")+'</strong><p>Resolva primeiro 8 ÷ 2 = 4; depois 4 × 3 = 12; por fim, 30 − 12 = 18. Alternativa A.</p></div>';
-      document.querySelectorAll("[data-lesson-answer]").forEach(function (button) { button.disabled=true;if(Number(button.dataset.lessonAnswer)===0)button.classList.add("is-correct");else if(button===lessonOption)button.classList.add("is-wrong");});
-      return;
-    }
-    const action = event.target.closest("[data-math-action]");
-    if (!action) return;
-    const name=action.dataset.mathAction;
-    if(name==="start-diagnostic"){startAttempt();return;}
-    if(name==="continue-diagnostic"){currentAttempt=db.attempts.find(function(a){return !a.finished;})||null;renderDiagnostic();return;}
-    if(name==="next-question"){
-      const attempt=currentAttempt||db.attempts.find(function(a){return !a.finished;});
-      if(!attempt)return;
-      attempt.feedbackPending=false;
-      if(attempt.answers.length===questions.length){finishAttempt(attempt);renderResult(attempt);}
-      else renderDiagnostic();
-      return;
-    }
-    if(name==="exit-diagnostic"){currentAttempt=null;render("home");return;}
-    if(name==="view-result"){
-      const last=db.attempts.slice().reverse().find(function(a){return a.finished;});
-      if(last)renderResult(last);else render("diagnostic");
-      return;
-    }
-    if(name==="open-trail"){render("trail");return;}
-    if(name==="open-lesson"){render("lesson");return;}
-    if(name==="open-diagnostic"){render("diagnostic");return;}
-    if(name==="export"){exportData();return;}
-  });
-  document.addEventListener("change",function (event) {
-    const select=event.target.closest("[data-math-topic]");
-    if(!select)return;
-    const index=Number(select.dataset.mathTopic);
-    if(!trail[index])return;
-    db.topics[trail[index][0]]=select.value;
-    save();
-    renderTrail();
-    toast("Situação do conteúdo atualizada.");
-  });
-  document.addEventListener("click",function (event) {
-    const open=event.target.closest("[data-math-attempt]");
-    if(!open)return;
-    const attempt=db.attempts.find(function(a){return a.id===open.dataset.mathAttempt;});
-    if(!attempt)return;
-    currentAttempt=attempt;
-    if(attempt.finished)renderResult(attempt);else renderDiagnostic();
-  });
+"use strict";
+const KEY="central-estudos-matematica-v1",root=document.getElementById("pageRoot");
+if(!root)return;
+const Q=[
+{id:"m001",topic:"Operações fundamentais",level:"Básico",text:"Calcule: 20 − 12 ÷ 3.",opts:["8","16","4","12","24"],a:1,why:"A divisão vem antes da subtração: 12 ÷ 3 = 4. Depois, 20 − 4 = 16."},
+{id:"m002",topic:"Operações fundamentais",level:"Básico",text:"Qual é o valor de 5 + 3 × 4 − 6?",opts:["26","14","11","20","32"],a:2,why:"Primeiro 3 × 4 = 12. Depois, da esquerda para a direita: 5 + 12 − 6 = 11."},
+{id:"m003",topic:"Números decimais",level:"Básico",text:"O resultado de 2,5 × 0,4 é:",opts:["10","1","0,1","0,9","100"],a:1,why:"25 × 4 = 100. Há duas casas decimais no total; portanto, o resultado é 1,00."},
+{id:"m004",topic:"Frações",level:"Básico",text:"Qual é o resultado de 3/4 + 1/2?",opts:["4/6","5/4","1/4","3/8","2/6"],a:1,why:"Transforme 1/2 em 2/4. Então 3/4 + 2/4 = 5/4."},
+{id:"m005",topic:"Frações",level:"Básico",text:"Quanto corresponde a 2/3 de 90?",opts:["30","45","50","60","75"],a:3,why:"90 ÷ 3 = 30; 30 × 2 = 60."},
+{id:"m006",topic:"Divisibilidade",level:"Básico",text:"O número 378 é divisível por quais dos números abaixo?",opts:["2 e 5","3 e 9","2, 3 e 9","3 e 5","Apenas 9"],a:2,why:"378 é par, então é divisível por 2. A soma dos algarismos é 18, então é divisível por 3 e por 9."},
+{id:"m007",topic:"MMC e MDC",level:"Básico",text:"Qual é o mínimo múltiplo comum de 12 e 18?",opts:["6","18","36","72","216"],a:2,why:"Os múltiplos positivos de 12 e 18 coincidem pela primeira vez em 36."},
+{id:"m008",topic:"Razão e proporção",level:"Intermediário",text:"R$ 250 serão divididos na razão 2:3. Qual será a maior parte?",opts:["R$ 100","R$ 125","R$ 150","R$ 160","R$ 200"],a:2,why:"São 5 partes. Cada parte vale R$ 50. A maior é 3 × 50 = R$ 150."},
+{id:"m009",topic:"Regra de três",level:"Intermediário",text:"Quatro cadernos custam R$ 28. Mantido o preço unitário, quanto custam sete?",opts:["R$ 35","R$ 42","R$ 49","R$ 56","R$ 63"],a:2,why:"Cada caderno custa R$ 7. Sete custam 7 × 7 = R$ 49."},
+{id:"m010",topic:"Regra de três",level:"Intermediário",text:"Seis trabalhadores concluem um serviço em 10 dias. No mesmo ritmo, em quantos dias 12 trabalhadores concluem o serviço?",opts:["2","3","5","10","20"],a:2,why:"Dobrar os trabalhadores reduz o tempo pela metade: 10 ÷ 2 = 5 dias. A relação é inversa."},
+{id:"m011",topic:"Porcentagem",level:"Intermediário",text:"Um produto de R$ 200 recebe desconto de 15%. Qual é o preço final?",opts:["R$ 150","R$ 160","R$ 170","R$ 175","R$ 185"],a:2,why:"15% de 200 = R$ 30. Preço final: 200 − 30 = R$ 170."},
+{id:"m012",topic:"Juros simples",level:"Intermediário",text:"R$ 1.000 são aplicados a juros simples de 2% ao mês durante 5 meses. Qual é o montante?",opts:["R$ 1.020","R$ 1.050","R$ 1.100","R$ 1.200","R$ 1.250"],a:2,why:"2% de 1.000 = R$ 20 por mês. Em cinco meses são R$ 100 de juros; montante de R$ 1.100."},
+{id:"m013",topic:"Potenciação",level:"Básico",text:"Qual é o resultado de 2³ × 2²?",opts:["16","24","32","64","128"],a:2,why:"Na multiplicação de potências de mesma base, somam-se os expoentes: 2⁵ = 32."},
+{id:"m014",topic:"Equações",level:"Básico",text:"Qual é a solução de 3x + 5 = 20?",opts:["3","4","5","6","8"],a:2,why:"3x = 20 − 5 = 15. Dividindo por 3, x = 5."},
+{id:"m015",topic:"Lógica proposicional",level:"Intermediário",text:"Qual é a negação de “Todos os técnicos compareceram”?",opts:["Nenhum técnico compareceu.","Todos os técnicos faltaram.","Pelo menos um técnico não compareceu.","Apenas um técnico compareceu.","Alguns técnicos compareceram."],a:2,why:"A negação de “todos” é “existe pelo menos um que não”: basta um técnico não comparecer."},
+{id:"m016",topic:"Potenciação",level:"Básico",text:"Qual é o valor de √144?",opts:["10","11","12","14","16"],a:2,why:"12 × 12 = 144; logo, √144 = 12."},
+{id:"m017",topic:"Expressões algébricas",level:"Básico",text:"Se x = 3, qual é o valor de 3x + 2x − 4?",opts:["7","9","11","13","15"],a:2,why:"3x + 2x = 5x. Com x = 3: 5 × 3 − 4 = 11."},
+{id:"m018",topic:"Equações",level:"Básico",text:"Qual é a solução de 2x + 6 = 18?",opts:["4","5","6","7","12"],a:2,why:"2x = 18 − 6 = 12. Portanto, x = 6."},
+{id:"m019",topic:"Equações",level:"Intermediário",text:"No sistema x + y = 10 e x − y = 2, qual é o valor de x?",opts:["4","5","6","7","8"],a:2,why:"Somando as equações: 2x = 12. Portanto, x = 6."},
+{id:"m020",topic:"Funções",level:"Intermediário",text:"Se f(x) = 2x − 3, quanto vale f(4)?",opts:["3","5","6","8","11"],a:1,why:"Substitua x por 4: f(4) = 2 × 4 − 3 = 5."},
+{id:"m021",topic:"Sequências e padrões",level:"Básico",text:"Na sequência 4, 7, 10, 13, ... qual é o próximo termo?",opts:["14","15","16","17","19"],a:2,why:"A diferença entre termos é 3. O próximo é 13 + 3 = 16."},
+{id:"m022",topic:"Grandezas e medidas",level:"Básico",text:"Uma fita mede 2,5 metros. Isso corresponde a:",opts:["25 cm","250 cm","2.500 cm","0,25 cm","25.000 cm"],a:1,why:"1 metro equivale a 100 centímetros. 2,5 × 100 = 250 cm."},
+{id:"m023",topic:"Geometria básica",level:"Básico",text:"Um retângulo tem 8 cm de comprimento e 5 cm de largura. Qual é sua área?",opts:["13 cm²","26 cm²","40 cm²","45 cm²","80 cm²"],a:2,why:"Área do retângulo = comprimento × largura = 8 × 5 = 40 cm²."},
+{id:"m024",topic:"Geometria básica",level:"Básico",text:"Dois ângulos internos de um triângulo medem 50° e 60°. Quanto mede o terceiro?",opts:["60°","65°","70°","80°","90°"],a:2,why:"A soma é 180°. Portanto, 180° − 50° − 60° = 70°."},
+{id:"m025",topic:"Estatística e probabilidade",level:"Básico",text:"Qual é a média de 4, 6, 8 e 10?",opts:["6","7","7,5","8","9"],a:1,why:"A soma é 28. Dividindo por 4 valores, a média é 7."},
+{id:"m026",topic:"Estatística e probabilidade",level:"Intermediário",text:"Ao lançar um dado honesto, qual é a probabilidade de sair um número maior que 4?",opts:["1/6","1/3","1/2","2/3","5/6"],a:1,why:"Os resultados favoráveis são 5 e 6: 2 em 6. Simplificando, 1/3."},
+{id:"m027",topic:"Tabelas-verdade e equivalências",level:"Intermediário",text:"Se P é verdadeira e Q é falsa, qual é o valor lógico de P → Q?",opts:["Verdadeiro","Falso","Indeterminado","Verdadeiro e falso","Depende da negação"],a:1,why:"A condicional só é falsa quando o antecedente é verdadeiro e o consequente é falso."},
+{id:"m028",topic:"Tabelas-verdade e equivalências",level:"Intermediário",text:"A negação de “P e Q” é equivalente a:",opts:["Não P e não Q","Não P ou não Q","P ou Q","P e não Q","Não P → Q"],a:1,why:"Pela lei de De Morgan, ¬(P ∧ Q) equivale a ¬P ∨ ¬Q."},
+{id:"m029",topic:"Argumentação e problemas lógicos",level:"Intermediário",text:"Todo servidor efetivo é concursado. Ana é servidora efetiva. Qual conclusão decorre necessariamente?",opts:["Ana pode não ser concursada.","Ana é concursada.","Todo concursado é servidor efetivo.","Ana é a única servidora efetiva.","Nenhum servidor efetivo é concursado."],a:1,why:"Se todo servidor efetivo é concursado e Ana é servidora efetiva, Ana necessariamente é concursada."},
+{id:"m030",topic:"Estatística e probabilidade",level:"Básico",text:"Qual é a mediana dos valores 3, 5, 7, 9 e 11?",opts:["5","6","7","8","9"],a:2,why:"Com cinco valores ordenados, a mediana é o termo central: 7."},
+{id:"m031",topic:"Porcentagem",level:"Intermediário",text:"O preço passou de R$ 80 para R$ 100. Qual foi o aumento percentual sobre o preço inicial?",opts:["20%","25%","30%","40%","80%"],a:1,why:"O aumento foi R$ 20. Em relação a 80: 20 ÷ 80 = 0,25 = 25%."},
+{id:"m032",topic:"Juros compostos",level:"Intermediário",text:"R$ 1.000 são aplicados a juros compostos de 10% por período, durante dois períodos. Qual é o montante?",opts:["R$ 1.100","R$ 1.200","R$ 1.210","R$ 1.250","R$ 1.300"],a:2,why:"Após o primeiro período: R$ 1.100. No segundo, 10% incidem sobre 1.100: montante de R$ 1.210."},
+{id:"m033",topic:"MMC e MDC",level:"Básico",text:"Qual é o máximo divisor comum de 24 e 36?",opts:["6","8","12","18","24"],a:2,why:"12 divide 24 e 36, e nenhum divisor comum maior existe. Logo, MDC = 12."},
+{id:"m034",topic:"Frações",level:"Básico",text:"Calcule 5/6 − 1/3.",opts:["1/6","1/2","2/3","4/3","5/3"],a:1,why:"1/3 = 2/6. Então 5/6 − 2/6 = 3/6 = 1/2."},
+{id:"m035",topic:"Razão e proporção",level:"Intermediário",text:"Homens e mulheres estão na razão 2:5. Se há 21 pessoas, quantas são mulheres?",opts:["6","9","12","15","18"],a:3,why:"São 7 partes; cada parte vale 3. Mulheres: 5 × 3 = 15."},
+{id:"m036",topic:"Regra de três",level:"Básico",text:"Oito quilogramas custam R$ 40. Mantido o preço por quilograma, quanto custam 3 kg?",opts:["R$ 10","R$ 12","R$ 15","R$ 18","R$ 20"],a:2,why:"Cada quilograma custa R$ 5. Três quilogramas custam R$ 15."},
+{id:"m037",topic:"Grandezas e medidas",level:"Básico",text:"Duas horas e quarenta minutos correspondem a quantos minutos?",opts:["120","140","150","160","180"],a:3,why:"Duas horas são 120 minutos. Somando 40 minutos: 160."},
+{id:"m038",topic:"Estatística e probabilidade",level:"Intermediário",text:"Uma caixa tem 3 bolas vermelhas e 2 azuis. Qual é a probabilidade de retirar uma azul?",opts:["1/5","2/5","1/2","3/5","2/3"],a:1,why:"São 2 bolas azuis em 5 bolas no total: probabilidade 2/5."},
+{id:"m039",topic:"Tabelas-verdade e equivalências",level:"Básico",text:"A conjunção P ∧ Q é verdadeira quando:",opts:["P e Q são verdadeiras","P é verdadeira e Q é falsa","P é falsa e Q é verdadeira","P e Q são falsas","P ou Q é falsa"],a:0,why:"A conjunção (“P e Q”) exige que as duas proposições sejam verdadeiras."},
+{id:"m040",topic:"Lógica proposicional",level:"Intermediário",text:"Qual é a negação de “Nenhum servidor faltou”?",opts:["Todos os servidores faltaram.","Pelo menos um servidor faltou.","Nenhum servidor compareceu.","Todos os servidores compareceram.","Exatamente um servidor faltou."],a:1,why:"A negação de “nenhum faltou” é “pelo menos um faltou”."}
+];
+const TRAIL=[
+["Operações fundamentais","Aritmética","Ordem das operações, sinais e as quatro operações.","Ponto de partida"],
+["Frações: significado e equivalência","Aritmética","Numerador, denominador, equivalência, comparação e simplificação.","Operações fundamentais"],
+["Operações com frações","Aritmética","Adição, subtração, multiplicação e divisão de frações.","Frações: significado e equivalência"],
+["Números decimais","Aritmética","Leitura, comparação, operações e relação com frações.","Operações fundamentais"],
+["Divisibilidade","Aritmética","Múltiplos, divisores, primos e critérios de divisibilidade.","Operações fundamentais"],
+["MMC e MDC","Aritmética","Fatoração, múltiplos e divisores comuns e aplicações.","Divisibilidade"],
+["Razão e proporção","Proporcionalidade","Comparação de grandezas, escalas e divisão proporcional.","Frações e operações"],
+["Regra de três simples e composta","Proporcionalidade","Grandezas diretas e inversas; organização dos dados.","Razão e proporção"],
+["Porcentagem","Matemática financeira","Taxas, aumentos, descontos e variações sucessivas.","Frações e decimais"],
+["Juros simples e compostos","Matemática financeira","Capital, taxa, prazo, juros e montante.","Porcentagem"],
+["Potenciação e radiciação","Álgebra","Propriedades das potências, raízes e simplificação.","Operações fundamentais"],
+["Expressões algébricas","Álgebra","Variáveis, termos semelhantes, redução e substituição.","Operações fundamentais"],
+["Equações e sistemas","Álgebra","Equações do primeiro grau, sistemas e incógnitas.","Expressões algébricas"],
+["Funções","Álgebra","Variáveis, domínio, imagem, gráficos e lei de formação.","Expressões algébricas"],
+["Sequências e padrões","Raciocínio lógico","Regularidades, progressões e identificação de regras.","Operações fundamentais"],
+["Grandezas e medidas","Matemática aplicada","Unidades, conversões, perímetro, área, volume e escalas.","Operações e decimais"],
+["Geometria básica","Geometria","Ângulos, polígonos, triângulos, circunferência e sólidos.","Grandezas e medidas"],
+["Estatística e probabilidade","Estatística","Tabelas, gráficos, média, mediana, moda e eventos.","Frações e porcentagem"],
+["Proposições e conectivos lógicos","Lógica","Proposições, valores lógicos, negação e conectivos.","Leitura e interpretação"],
+["Tabelas-verdade e equivalências","Lógica","Tabelas, equivalências e leis de negação.","Proposições e conectivos"],
+["Argumentação e problemas lógicos","Lógica","Validade de argumentos, dedução e problemas condicionais.","Proposições e conectivos"]
+];
+const LESSONS=[
+{title:"Ordem das operações",topic:"Operações fundamentais",goal:"Resolver expressões numéricas respeitando a prioridade das operações.",blocks:[["A regra","Resolva primeiro agrupamentos: parênteses, colchetes e chaves. Depois, potências e raízes. Em seguida, multiplicações e divisões. Por último, adições e subtrações."],["Mesma prioridade","Multiplicação e divisão têm a mesma prioridade; resolva da esquerda para a direita. Adição e subtração também têm a mesma prioridade e seguem a mesma regra."],["Exemplo resolvido","18 + 6 ÷ 3 × 2. Primeiro 6 ÷ 3 = 2. Depois 2 × 2 = 4. Por fim 18 + 4 = 22."]],pitfall:"Não faça primeiro a operação mais à esquerda se ela tiver prioridade menor. Em 20 − 12 ÷ 3, a divisão vem antes da subtração.",check:"Calcule 30 − 8 ÷ 2 × 3.",opts:["18","24","27","33"],answer:0,why:"Da esquerda para a direita entre divisão e multiplicação: 8 ÷ 2 = 4; 4 × 3 = 12; 30 − 12 = 18."},
+{title:"Frações: significado e equivalência",topic:"Frações",goal:"Interpretar frações como números e comparar representações equivalentes.",blocks:[["Representação","O denominador indica em quantas partes iguais a unidade foi dividida. O numerador indica quantas partes estão sendo consideradas."],["Equivalência","Multiplicar ou dividir numerador e denominador pelo mesmo número diferente de zero mantém o valor. 1/2 e 2/4 representam a mesma quantidade."],["Adição e subtração","Para somar ou subtrair, escreva as frações com denominadores iguais. Só depois some ou subtraia os numeradores."]],pitfall:"Não some os denominadores. Em 1/2 + 1/4, transforme 1/2 em 2/4 e obtenha 3/4.",check:"Qual fração é equivalente a 3/5?",opts:["6/10","6/5","3/10","9/10"],answer:0,why:"Multiplique numerador e denominador por 2: 3/5 = 6/10."},
+{title:"Números decimais",topic:"Números decimais",goal:"Operar com números decimais e compreender o valor posicional.",blocks:[["Valor posicional","Depois da vírgula aparecem décimos, centésimos, milésimos e assim por diante. Em 2,35, o 3 representa três décimos e o 5, cinco centésimos."],["Adição e subtração","Alinhe as vírgulas. Complete com zeros à direita quando isso ajudar a organizar as casas decimais."],["Multiplicação","Multiplique como números inteiros e, ao final, recoloque a vírgula contando o total de casas decimais dos fatores."]],pitfall:"Não alinhe números pelo último algarismo; alinhe pela vírgula. 3,5 + 0,75 deve ser organizado como 3,50 + 0,75.",check:"Quanto é 3,5 + 0,75?",opts:["3,575","4,00","4,25","4,75"],answer:2,why:"Alinhe as vírgulas: 3,50 + 0,75 = 4,25."},
+{title:"Divisibilidade, MMC e MDC",topic:"MMC e MDC",goal:"Reconhecer divisores e escolher entre MMC e MDC conforme o problema.",blocks:[["Divisibilidade","Um número é divisível por outro quando a divisão é exata, sem resto. Critérios ajudam a verificar isso sem efetuar toda a divisão."],["MMC","O mínimo múltiplo comum é o menor múltiplo positivo compartilhado. Aparece em situações de coincidência de ciclos ou eventos periódicos."],["MDC","O máximo divisor comum é o maior número que divide todos os valores sem deixar resto. É útil em partilhas máximas em grupos iguais."]],pitfall:"Não escolha MMC ou MDC apenas porque o enunciado menciona números. Pergunte se precisa encontrar a próxima coincidência de ciclos ou formar grupos iguais do maior tamanho possível.",check:"Dois alarmes tocam a cada 6 e 8 minutos. Se tocaram juntos agora, em quantos minutos voltarão a tocar juntos?",opts:["12","14","24","48"],answer:2,why:"É uma coincidência de ciclos. O MMC de 6 e 8 é 24."},
+{title:"Razão, proporção e regra de três",topic:"Razão e proporção",goal:"Identificar a relação entre grandezas antes de calcular.",blocks:[["Razão","É uma comparação por divisão. A razão 2:3 significa que, para cada 2 partes de uma grandeza, há 3 partes da outra."],["Proporção","É a igualdade entre duas razões. Antes de multiplicar em cruz, confira se as grandezas estão corretamente relacionadas."],["Direta ou inversa?","Na relação direta, as grandezas variam no mesmo sentido. Na inversa, quando uma aumenta, a outra diminui, mantendo-se as demais condições."]],pitfall:"Não aplique regra de três mecanicamente. Antes, pergunte o que acontece com a segunda grandeza quando a primeira aumenta.",check:"Se 4 unidades custam R$ 20, quanto custam 7 unidades?",opts:["R$ 25","R$ 30","R$ 35","R$ 40"],answer:2,why:"A relação é direta. Uma unidade custa R$ 5; sete custam R$ 35."}
+];
+const ERRORS=[["E1","Conceitual"],["E2","Interpretação"],["E3","Procedimento"],["E4","Atenção/cálculo"],["E5","Estratégia"],["E6","Acima do nível atual"]];
+const seed={version:2,topics:{},attempts:[]};
+let db=load(),view="home",activeAttempt=null,questionIndex=0,lessonIndex=0,bankTopic="Todos",bankLevel="Todos";
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null")||{};const x=Object.assign({},JSON.parse(JSON.stringify(seed)),d);x.topics=x.topics||{};x.attempts=Array.isArray(x.attempts)?x.attempts:[];x.attempts.forEach(function(a){if(!Array.isArray(a.questionIds))a.questionIds=Q.slice(0,15).map(function(q){return q.id;});if(!Array.isArray(a.answers))a.answers=[];a.answers.forEach(function(z,i){if(!z.questionId)z.questionId=a.questionIds[i]||Q[i]&&Q[i].id;});if(!a.mode)a.mode="diagnostic";});return x;}catch(e){return JSON.parse(JSON.stringify(seed));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true;}catch(e){toast("Não foi possível salvar. Exporte os dados e libere espaço no navegador.");return false;}}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dateLabel(v){return v?new Date(v+"T12:00:00").toLocaleDateString("pt-BR"):"—";}
+function toast(s){const a=document.getElementById("toastArea");if(!a)return;const n=document.createElement("div");n.className="toast";n.textContent=s;a.appendChild(n);setTimeout(function(){n.remove();},2500);}
+function shuffle(a){const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=x[i];x[i]=x[j];x[j]=t;}return x;}
+function qById(id){return Q.find(function(q){return q.id===id;});}
+function attemptQs(a){return (a.questionIds||[]).map(qById).filter(Boolean);}
+function answerFor(a,id){return (a.answers||[]).find(function(x){return x.questionId===id;})||null;}
+function answered(a){return (a.answers||[]).filter(function(x){return (a.questionIds||[]).indexOf(x.questionId)>=0;}).length;}
+function correct(a){return (a.answers||[]).filter(function(x){return x.correct&&(a.questionIds||[]).indexOf(x.questionId)>=0;}).length;}
+function pending(){return db.attempts.slice().reverse().find(function(a){return !a.finished;})||null;}
+function completed(){return db.attempts.filter(function(a){return a.finished;});}
+function topicsInBank(){return Array.from(new Set(Q.map(function(q){return q.topic;}))).sort(function(a,b){return a.localeCompare(b,"pt-BR");});}
+function stats(){const m={};completed().forEach(function(a){a.answers.forEach(function(x){const q=qById(x.questionId);if(!q)return;if(!m[q.topic])m[q.topic]={topic:q.topic,n:0,c:0};m[q.topic].n++;if(x.correct)m[q.topic].c++;});});return Object.keys(m).map(function(k){const x=m[k];x.p=Math.round(x.c/x.n*100);return x;}).sort(function(a,b){return a.p-b.p||b.n-a.n;});}
+function statusFor(topic){const s=stats().find(function(x){return x.topic===topic;});if(!s||s.n<3)return {label:"Poucos dados",kind:"neutral"};if(s.p<60)return {label:"Prioridade alta",kind:"weak"};if(s.p<80)return {label:"Em consolidação",kind:"watch"};return {label:"Bom desempenho observado",kind:"good"};}
+function metrics(){const done=completed(),n=done.reduce(function(t,a){return t+answered(a);},0),c=done.reduce(function(t,a){return t+correct(a);},0),st=stats();return {tests:done.length,n:n,c:c,p:n?Math.round(c/n*100):null,weak:st.filter(function(x){return x.n>=3&&x.p<60;}).length,mastered:TRAIL.filter(function(t){return db.topics[t[0]]==="mastered";}).length,pending:pending(),stats:st};}
+function action(a,label,kind){return '<button class="button button-'+(kind||"secondary")+'" data-ma="'+a+'">'+label+'</button>';}
+function header(k,t,p,extra){return '<div class="page-header math-page-header"><div><div class="eyebrow">'+esc(k)+'</div><h1>'+esc(t)+'</h1><p>'+esc(p)+'</p></div><div class="header-actions">'+(extra||"")+'</div></div>';}
+function tabs(){const x=[["home","Painel"],["study","Aprender"],["bank","Questões"],["sim","Simulados"],["trail","Trilha"],["gaps","Lacunas"],["history","Histórico"]];return '<nav class="math-tabs">'+x.map(function(t){return '<button data-mtab="'+t[0]+'" class="'+(view===t[0]?"active":"")+'">'+t[1]+'</button>';}).join("")+'</nav>';}
+function shell(k,t,p,body,extra){root.innerHTML='<div class="math-workspace">'+header(k,t,p,extra)+tabs()+body+'</div>';document.querySelectorAll(".navigation .nav-item").forEach(function(x){x.classList.toggle("active",x.id==="mathWorkspace");});}
+function renderHome(){view="home";const m=metrics(),s=m.stats[0],next=TRAIL.find(function(t){return db.topics[t[0]]!=="mastered";});let resume=m.pending?'<section class="math-start-card"><div><small>AVALIAÇÃO EM ANDAMENTO</small><h2>Retome de onde parou</h2><p>'+mode(m.pending.mode)+' · '+answered(m.pending)+' de '+m.pending.questionIds.length+' questões respondidas.</p></div>'+action("resume","Retomar","primary")+'</section>':'<section class="math-start-card"><div><small>PRÓXIMO PASSO SUGERIDO</small><h2>'+(next?esc(next[0]):"Revisão geral")+'</h2><p>Estude o conteúdo, pratique e use os resultados para escolher o que precisa ser reforçado.</p></div>'+action("study","Abrir aulas","primary")+'</section>';
+let body='<div class="math-metrics"><article><small>Avaliações concluídas</small><strong>'+m.tests+'</strong><span>Diagnósticos, práticas e simulados</span></article><article><small>Questões respondidas</small><strong>'+m.n+'</strong><span>Em avaliações concluídas</span></article><article><small>Aproveitamento geral</small><strong>'+(m.p===null?"—":m.p+"%")+'</strong><span>'+m.c+' acertos registrados</span></article><article><small>Lacunas prioritárias</small><strong>'+m.weak+'</strong><span>Ao menos 3 questões e abaixo de 60%</span></article></div>'+resume;
+body+='<div class="math-home-grid"><section class="math-panel"><small class="math-kicker">CICLO DE ESTUDO</small><h2>Como usar o módulo</h2><ol class="math-roadmap"><li><b>Aprender</b><span>Leia a explicação e acompanhe o exemplo resolvido.</span></li><li><b>Praticar</b><span>Faça questões por assunto e receba correção imediata.</span></li><li><b>Simular</b><span>Resolva sem ver o gabarito até finalizar.</span></li><li><b>Analisar</b><span>Observe os assuntos com baixo desempenho e classifique os erros.</span></li><li><b>Revisar</b><span>Retome lacunas e refaça questões em outro momento.</span></li></ol></section><section class="math-panel"><small class="math-kicker">PRIMEIRA LACUNA A INVESTIGAR</small><h2>'+(s?esc(s.topic):"Diagnóstico inicial")+'</h2>'+(s?'<div class="math-focus-score">'+s.p+'%</div><p>'+s.n+' respostas acumuladas neste assunto.</p>':'<p>Ainda não há avaliações concluídas. Faça um diagnóstico para construir seu mapa.</p>')+'<p class="math-panel-note">Um assunto só recebe classificação depois de pelo menos 3 respostas. O percentual é um sinal de estudo, não prova definitiva de domínio.</p>'+action("gaps","Ver análise de lacunas","secondary")+'</section></div>';
+body+='<div class="math-section-heading"><div><small class="math-kicker">PROGRAMA</small><h2>Trilha curricular</h2><p>'+TRAIL.length+' tópicos organizados por pré-requisitos.</p></div>'+action("trail","Abrir trilha")+'</div><div class="math-roadmap-mini">'+TRAIL.slice(0,6).map(function(t,i){const st=db.topics[t[0]]||"not_started";return '<div><span>'+String(i+1).padStart(2,"0")+'</span><b>'+esc(t[0])+'</b><small>'+({not_started:"Não iniciado",in_progress:"Em estudo",review:"Revisar",mastered:"Dominado"})[st]+'</small></div>';}).join("")+'</div><p class="math-storage-note">Os dados ficam salvos neste navegador. Exporte um backup regularmente; não há sincronização automática entre dispositivos.</p>';
+shell("MATEMÁTICA E RACIOCÍNIO LÓGICO","Painel de aprendizagem","Um ambiente para estudar, praticar, fazer simulados e identificar lacunas.",body,action("export","Exportar dados"));}
+function renderStudy(){view="study";const l=LESSONS[lessonIndex];let body='<div class="math-study-layout"><aside class="math-lesson-menu"><small class="math-kicker">AULAS DISPONÍVEIS</small>'+LESSONS.map(function(x,i){return '<button data-lesson="'+i+'" class="'+(i===lessonIndex?"active":"")+'"><small>AULA '+String(i+1).padStart(2,"0")+'</small><b>'+esc(x.title)+'</b></button>';}).join("")+'</aside><article class="math-lesson-content"><small class="math-kicker">AULA '+String(lessonIndex+1).padStart(2,"0")+' · '+esc(l.topic)+'</small><h2>'+esc(l.title)+'</h2><p class="math-lesson-goal"><b>Objetivo:</b> '+esc(l.goal)+'</p>'+l.blocks.map(function(b){return '<section><h3>'+esc(b[0])+'</h3><p>'+esc(b[1])+'</p></section>';}).join("")+'<div class="math-pitfall"><b>Erro comum</b><p>'+esc(l.pitfall)+'</p></div><div class="math-lesson-check"><small class="math-kicker">VERIFICAÇÃO DE COMPREENSÃO</small><h3>'+esc(l.check)+'</h3><div class="math-options">'+l.opts.map(function(o,i){return '<button class="math-option" data-lcheck="'+i+'"><span class="math-option-letter">'+String.fromCharCode(65+i)+'</span>'+esc(o)+'</button>';}).join("")+'</div><div id="lessonFeedback"></div><div class="math-lesson-actions">'+action("practice-lesson","Praticar este assunto","primary")+(lessonIndex? action("prev-lesson","Aula anterior"):"")+(lessonIndex<LESSONS.length-1?action("next-lesson","Próxima aula"):"")+'</div></div></article></div>';
+shell("ESTUDO ORIENTADO","Aprender antes de acelerar","Aulas com objetivo, explicação, exemplo, erro comum e verificação de compreensão.",body);}
+function renderBank(){view="bank";const topics=topicsInBank(),list=Q.filter(function(q){return (bankTopic==="Todos"||q.topic===bankTopic)&&(bankLevel==="Todos"||q.level===bankLevel);});let body='<section class="math-panel"><div class="math-bank-toolbar"><label>Assunto<select id="bankTopic"><option>Todos</option>'+topics.map(function(t){return '<option '+(bankTopic===t?"selected":"")+'>'+esc(t)+'</option>';}).join("")+'</select></label><label>Nível<select id="bankLevel">'+["Todos","Básico","Intermediário","Avançado"].map(function(t){return '<option '+(bankLevel===t?"selected":"")+'>'+t+'</option>';}).join("")+'</select></label></div><p>'+list.length+' questões disponíveis com estes filtros.</p></section><div class="math-bank-grid">'+list.map(function(q){return '<article class="math-bank-card"><small>'+esc(q.level)+'</small><h3>'+esc(q.topic)+'</h3><p>'+esc(q.text)+'</p><button class="button button-secondary" data-practice="'+esc(q.topic)+'">Praticar assunto</button></article>';}).join("")+'</div><p class="math-storage-note">Banco inicial autoral de treino; não é apresentado como prova oficial de banca. Questões oficiais serão identificadas com fonte quando incorporadas.</p>';
+shell("BANCO DE QUESTÕES","Questões por assunto","Pratique com correção imediata e use os erros para descobrir o que precisa ser estudado.",body);
+document.getElementById("bankTopic").addEventListener("change",function(e){bankTopic=e.target.value;renderBank();});document.getElementById("bankLevel").addEventListener("change",function(e){bankLevel=e.target.value;renderBank();});}
+function renderSim(){view="sim";const topics=topicsInBank();const body='<div class="math-sim-layout"><section class="math-panel"><small class="math-kicker">MODO PROVA</small><h2>Simulado personalizado</h2><p>Responda todas as questões sem receber indicação de acerto ou erro. Você pode revisar e alterar respostas antes de finalizar.</p><form id="simForm"><label>Assunto<select name="topic"><option>Todos</option>'+topics.map(function(t){return '<option>'+esc(t)+'</option>';}).join("")+'</select></label><label>Quantidade<select name="count"><option value="5">5 questões</option><option value="10" selected>10 questões</option><option value="15">15 questões</option><option value="20">20 questões</option><option value="30">30 questões</option></select></label><button class="button button-primary">Iniciar simulado</button></form></section><section class="math-panel"><small class="math-kicker">DIAGNÓSTICO DE ENTRADA</small><h2>Diagnóstico geral</h2><p>Bateria mista de 15 questões para mapear diferentes fundamentos. O gabarito só aparece ao finalizar.</p><div class="math-sim-facts"><span>'+Q.length+' questões no banco</span><span>'+topics.length+' assuntos avaliados</span></div>'+action("diagnostic","Iniciar diagnóstico","secondary")+'</section></div><p class="math-storage-note">O banco atual contém questões autorais de treino. As provas não devem ser confundidas com questões oficiais de concursos.</p>';
+shell("AVALIAÇÃO","Simulados e diagnósticos","Escolha uma bateria, resolva sem consulta e confira a correção somente depois de enviar.",body);
+document.getElementById("simForm").addEventListener("submit",function(e){e.preventDefault();const f=new FormData(e.target);start("simulation",String(f.get("topic")),Number(f.get("count")));});}
+function renderTrail(){view="trail";const groups=[];TRAIL.forEach(function(t,i){let g=groups.find(function(x){return x.name===t[1];});if(!g){g={name:t[1],items:[]};groups.push(g);}g.items.push({t:t,i:i});});let body='<div class="math-trail-intro"><p>A sequência considera pré-requisitos. Marque “Dominado” somente depois de resolver questões com consistência e explicar seu raciocínio.</p></div>'+groups.map(function(g){return '<section class="math-trail-group"><h2>'+esc(g.name)+'</h2><div class="math-topic-grid">'+g.items.map(function(x){const t=x.t,st=db.topics[t[0]]||"not_started",qs=Q.filter(function(q){return q.topic===t[0]||t[0]==="Frações: significado e equivalência"&&q.topic==="Frações"||t[0]==="Operações com frações"&&q.topic==="Frações"||t[0]==="Juros simples e compostos"&&(q.topic==="Juros simples"||q.topic==="Juros compostos")||t[0]==="Potenciação e radiciação"&&q.topic==="Potenciação";});return '<article class="math-topic-card"><span class="math-topic-number">'+String(x.i+1).padStart(2,"0")+'</span><div class="math-topic-content"><small>Pré-requisito: '+esc(t[3])+'</small><h3>'+esc(t[0])+'</h3><p>'+esc(t[2])+'</p><small>'+qs.length+' questão(ões) relacionadas</small><select data-topic-status="'+x.i+'"><option value="not_started" '+(st==="not_started"?"selected":"")+' >Não iniciado</option><option value="in_progress" '+(st==="in_progress"?"selected":"")+' >Em estudo</option><option value="review" '+(st==="review"?"selected":"")+' >Revisar</option><option value="mastered" '+(st==="mastered"?"selected":"")+' >Dominado</option></select>'+(qs.length?'<button class="text-button" data-practice="'+esc(qs[0].topic)+'">Praticar assunto →</button>':'<small>Banco de questões em preparação.</small>')+'</div></article>';}).join("")+'</div></section>';}).join("");
+shell("MAPA CURRICULAR","Trilha de conteúdos","Acompanhe o avanço dos 21 tópicos e identifique quais ainda precisam de material ou questões.",body,action("export","Exportar dados"));}
+function renderGaps(){view="gaps";const s=stats(),total=s.reduce(function(a,x){return a+x.n;},0);let body='<div class="math-metrics"><article><small>Assuntos com respostas</small><strong>'+s.length+'</strong></article><article><small>Questões contabilizadas</small><strong>'+total+'</strong></article><article><small>Prioridade alta</small><strong>'+s.filter(function(x){return x.n>=3&&x.p<60;}).length+'</strong></article><article><small>Dados insuficientes</small><strong>'+s.filter(function(x){return x.n<3;}).length+'</strong></article></div><section class="math-panel"><h2>Critérios de leitura</h2><p>Menos de 3 respostas: dados insuficientes. Com pelo menos 3: abaixo de 60% indica prioridade alta; de 60% a 79%, assunto em consolidação; 80% ou mais, bom desempenho observado. As classificações são indicadores de estudo, não certificação de domínio.</p></section>';
+if(s.length)body+='<div class="math-performance-list">'+s.map(function(x){const st=x.n<3?{label:"Poucos dados",kind:"neutral"}:x.p<60?{label:"Prioridade alta",kind:"weak"}:x.p<80?{label:"Em consolidação",kind:"watch"}:{label:"Bom desempenho",kind:"good"};return '<article><div class="math-performance-head"><div><b>'+esc(x.topic)+'</b><small>'+x.n+' resposta(s) · '+x.c+' acerto(s) · '+(x.n-x.c)+' erro(s)</small></div><strong>'+x.p+'%</strong></div><div class="math-performance-bar"><span style="width:'+x.p+'%"></span></div><div class="math-performance-foot"><span class="math-status status-'+st.kind+'">'+st.label+'</span><button class="text-button" data-practice="'+esc(x.topic)+'">Treinar assunto →</button></div></article>';}).join("")+'</div>';
+else body+='<div class="math-empty">Faça o diagnóstico ou um simulado para começar a identificar padrões.</div>';
+const wrong=completed().flatMap(function(a){return a.answers.filter(function(x){return !x.correct&&!x.errorType;}).map(function(x){return {a:a,x:x,q:qById(x.questionId)};});}).filter(function(x){return x.q;}).slice(-10).reverse();
+if(wrong.length)body+='<section class="math-panel"><h2>Classifique os erros recentes</h2><p>Identifique a causa antes de escolher uma categoria. A classificação ajuda a distinguir falha conceitual, interpretação, procedimento ou atenção.</p><div class="math-error-list">'+wrong.map(function(x){return '<label><span><b>'+esc(x.q.topic)+'</b><small>'+esc(x.q.text)+'</small></span><select data-error-type="'+esc(x.a.id)+'" data-attempt="'+esc(x.a.id) +'" data-aid="'+esc(x.a.questionId)+'" data-test="'+esc(x.a.id)+'"><option value="">Causa do erro...</option>'+ERRORS.map(function(t){return '<option value="'+t[0]+'" '+(x.x.errorType===t[0]?"selected":"")+'>'+t[0]+' — '+t[1]+'</option>';}).join("")+'</select></label>';}).join("")+'</div></section>';
+shell("ANÁLISE","Lacunas e prioridades","Use os dados por assunto e a classificação dos erros para decidir a próxima aula.",body);}
+function renderHistory(){view="history";const a=db.attempts.slice().reverse();const body=a.length?'<div class="math-history-list">'+a.map(function(x){return '<article><div><small>'+dateLabel(x.date)+' · '+mode(x.mode)+' · '+(x.finished?"Concluída":"Em andamento")+'</small><b>'+(x.finished?correct(x)+" / "+x.questionIds.length+" acertos":answered(x)+" / "+x.questionIds.length+" respondidas")+'</b><small>'+esc(x.filter||"Todos os assuntos")+'</small></div><button class="button button-secondary" data-open-attempt="'+esc(x.id)+'">'+(x.finished?"Ver análise":"Retomar")+'</button></article>';}).join("")+'</div>':'<div class="math-empty">Nenhuma avaliação registrada.</div>';shell("REGISTROS","Histórico","Diagnósticos, práticas e simulados permanecem salvos neste navegador.",body,action("export","Exportar dados"));}
+function mode(m){return m==="practice"?"Prática por assunto":m==="simulation"?"Simulado":m==="diagnostic"?"Diagnóstico geral":"Avaliação";}
+function start(m,topic,count){const pool=Q.filter(function(q){return topic==="Todos"||q.topic===topic;}),chosen=shuffle(pool).slice(0,Math.min(count,pool.length));if(!chosen.length){toast("Não há questões para este assunto.");return;}if(pending()){activeAttempt=pending();toast("Conclua ou retome a avaliação em andamento.");renderQuiz();return;}activeAttempt={id:"math-"+Date.now(),date:today(),mode:m,filter:topic,questionIds:chosen.map(function(q){return q.id;}),answers:[],finished:false,feedbackPending:false};db.attempts.push(activeAttempt);save();questionIndex=0;renderQuiz();}
+function renderQuiz(){const a=activeAttempt||pending();if(!a){renderSim();return;}activeAttempt=a;const list=attemptQs(a);if(!list.length){renderHome();return;}questionIndex=Math.max(0,Math.min(questionIndex,list.length-1));const q=list[questionIndex],ans=answerFor(a,q.id),practice=a.mode==="practice",reveal=practice&&a.feedbackPending&&a.feedbackQuestionId===q.id;
+const options=q.opts.map(function(o,i){const chosen=ans&&ans.selected===i,cls=reveal?(i===q.a?"is-correct":chosen?"is-wrong":""):chosen?"is-selected":"";return '<button class="math-option '+cls+'" data-answer="'+i+'" '+(reveal?"disabled":"")+'><span class="math-option-letter">'+String.fromCharCode(65+i)+'</span>'+esc(o)+(reveal&&i===q.a?'<b class="math-option-mark">Correta</b>':reveal&&chosen?'<b class="math-option-mark">Sua escolha</b>':"")+'</button>';}).join("");
+const feedback=reveal?'<div class="math-feedback '+(ans.correct?"feedback-correct":"feedback-wrong")+'"><b>'+(ans.correct?"Resposta correta.":"Resposta incorreta.")+'</b><p>'+esc(q.why)+'</p></div>':"";
+let controls=practice?'<div class="math-question-actions"><span>'+(reveal?"Leia a explicação antes de continuar.":"A correção aparece após sua escolha.")+'</span>'+(reveal?action("quiz-next",questionIndex===list.length-1?"Concluir prática":"Próxima questão","primary"):"")+'</div>':'<div class="math-question-actions"><button class="button button-secondary" data-prev '+(questionIndex===0?"disabled":"")+' >Anterior</button><span>Questão '+(questionIndex+1)+' de '+list.length+'</span><button class="button button-secondary" data-next '+(questionIndex===list.length-1?"disabled":"")+' >Próxima</button></div><div class="math-submit-row">'+action("submit","Finalizar e corrigir","primary")+'</div>';
+const grid='<div class="math-question-nav">'+list.map(function(x,i){const z=answerFor(a,x.id);return '<button data-goto="'+i+'" class="'+(i===questionIndex?"current ":"")+(z?"answered":"")+'">'+(i+1)+'</button>';}).join("")+'</div>';
+const body='<section class="math-question-panel"><div class="math-question-top"><span>'+mode(a.mode).toUpperCase()+' · QUESTÃO '+(questionIndex+1)+' / '+list.length+'</span><span>'+esc(q.topic)+' · '+esc(q.level)+'</span></div><div class="math-progress"><span style="width:'+Math.round(answered(a)/list.length*100)+'%"></span></div><h2>'+esc(q.text)+'</h2><div class="math-options">'+options+'</div>'+feedback+controls+'</section>'+grid+'<p class="math-storage-note">'+(practice?"Modo prática: correção imediata.":"Modo prova: sem gabarito até finalizar.")+" Respostas: "+answered(a)+" de "+list.length+".</p>";
+shell("AVALIAÇÃO EM ANDAMENTO",mode(a.mode),"Navegue pelas questões. Em simulado e diagnóstico, você pode alterar respostas antes de finalizar.",body,action("exit-quiz","Sair"));}
+function result(a){view="history";const list=attemptQs(a),n=list.length,c=correct(a),p=n?Math.round(c/n*100):0,by={};list.forEach(function(q){const z=answerFor(a,q.id);if(!z)return;if(!by[q.topic])by[q.topic]={n:0,c:0};by[q.topic].n++;if(z.correct)by[q.topic].c++;});
+const topicCards=Object.keys(by).map(function(k){const x=by[k];return '<article><b>'+esc(k)+'</b><strong>'+Math.round(x.c/x.n*100)+'%</strong><small>'+x.c+'/'+x.n+' acertos</small></article>';}).join("");
+const review=list.map(function(q,i){const z=answerFor(a,q.id),sel=z?z.selected:null;return '<article class="math-review-row"><span class="math-review-status '+(z&&z.correct?"ok":"no")+'">'+(z&&z.correct?"✓":"×")+'</span><div><b>Q'+(i+1)+' · '+esc(q.topic)+'</b><p>'+esc(q.text)+'</p><small>Sua resposta: '+(sel===null?"Não respondida":String.fromCharCode(65+sel)+" — "+esc(q.opts[sel]))+' · Correta: '+String.fromCharCode(65+q.a)+' — '+esc(q.opts[q.a])+'</small><p class="math-explanation">'+esc(q.why)+'</p></div></article>';}).join("");
+const body='<section class="math-result-hero"><small>'+mode(a.mode).toUpperCase()+' · '+dateLabel(a.date)+'</small><div class="math-result-score">'+c+'<small> / '+n+'</small></div><h2>'+p+'% de aproveitamento</h2><p>'+answered(a)+' de '+n+' questões respondidas. O resultado descreve esta bateria, não o domínio integral da matéria.</p>'+action("gaps","Ver lacunas","primary")+' '+action("sim","Novo simulado")+'</section><section class="math-panel"><h2>Desempenho por assunto</h2><div class="math-result-topics">'+topicCards+'</div></section><section class="math-panel"><h2>Correção comentada</h2><p>Compare sua escolha com a alternativa correta e leia o raciocínio.</p><div class="math-review-list">'+review+'</div></section>';
+shell("AVALIAÇÃO FINALIZADA","Resultado e correção","A análise do erro faz parte do estudo. Não memorize apenas a letra correta.",body);}
+function finish(a){a.finished=true;a.completedAt=new Date().toISOString();a.score=correct(a);a.feedbackPending=false;save();activeAttempt=a;result(a);}
+function exportData(){const payload={app:"Central de Estudos — Matemática",version:2,exportedAt:new Date().toISOString(),data:db};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),link=document.createElement("a");link.href=url;link.download="central-estudos-matematica-backup-"+today()+".json";link.click();URL.revokeObjectURL(url);toast("Backup exportado.");}
+function importData(file){const r=new FileReader();r.onload=function(){try{const obj=JSON.parse(r.result),d=obj.data||obj;if(!Array.isArray(d.attempts)||!d.topics)throw Error("invalid");const map=new Map(db.attempts.map(function(x){return [x.id,x];}));d.attempts.forEach(function(x){map.set(x.id,x);});db.attempts=Array.from(map.values());db.topics=Object.assign({},db.topics,d.topics);save();renderHistory();toast("Backup mesclado.");}catch(e){toast("Arquivo de backup inválido.");}};r.readAsText(file);}
+function render(v){if(v==="home")renderHome();else if(v==="study")renderStudy();else if(v==="bank")renderBank();else if(v==="sim")renderSim();else if(v==="trail")renderTrail();else if(v==="gaps")renderGaps();else if(v==="history")renderHistory();}
+function setError(testId,qid,type){const a=db.attempts.find(function(x){return x.id===testId;});if(!a)return;const z=answerFor(a,qid);if(z){z.errorType=type;save();toast("Classificação salva.");}}
+const nav=document.querySelector(".navigation");if(nav&&!document.getElementById("mathWorkspace")){const sep=document.createElement("div");sep.className="sidebar-caption";sep.textContent="PREPARAÇÃO PARA CONCURSOS";const item=document.createElement("button");item.className="nav-item";item.id="mathWorkspace";item.dataset.advancedView="mathematics";item.innerHTML='<span class="nav-icon">∑</span><span>Matemática e lógica</span>';item.addEventListener("click",function(){activeAttempt=pending();renderHome();});nav.appendChild(sep);nav.appendChild(item);}
+document.addEventListener("click",function(e){
+const tab=e.target.closest("[data-mtab]");if(tab){render(tab.dataset.mtab);return;}
+const act=e.target.closest("[data-ma]");if(act){const x=act.dataset.ma;
+if(x==="export"){exportData();return;}if(x==="resume"){activeAttempt=pending();questionIndex=activeAttempt&&activeAttempt.feedbackPending?Math.max(0,activeAttempt.questionIds.indexOf(activeAttempt.feedbackQuestionId)):activeAttempt?Math.min(answered(activeAttempt),activeAttempt.questionIds.length-1):0;renderQuiz();return;}
+if(x==="study"){renderStudy();return;}if(x==="trail"||x==="open-trail"){renderTrail();return;}if(x==="gaps"){renderGaps();return;}if(x==="sim"){renderSim();return;}if(x==="diagnostic"){start("diagnostic","Todos",15);return;}
+if(x==="practice-lesson"){start("practice",LESSONS[lessonIndex].topic,5);return;}
+if(x==="prev-lesson"){lessonIndex=Math.max(0,lessonIndex-1);renderStudy();return;}if(x==="next-lesson"){lessonIndex=Math.min(LESSONS.length-1,lessonIndex+1);renderStudy();return;}
+if(x==="quiz-next"){const a=activeAttempt||pending();if(!a)return;a.feedbackPending=false;a.feedbackQuestionId=null;if(questionIndex>=a.questionIds.length-1)finish(a);else{questionIndex++;save();renderQuiz();}return;}
+if(x==="submit"){const a=activeAttempt||pending();if(!a)return;const missing=a.questionIds.length-answered(a);if(missing&&!confirm("Há "+missing+" questão(ões) sem resposta. Finalizar mesmo assim?"))return;finish(a);return;}
+if(x==="exit-quiz"){renderHome();return;}return;}
+const practice=e.target.closest("[data-practice]");if(practice){start("practice",practice.dataset.practice,5);return;}
+const answer=e.target.closest("[data-answer]");if(answer){const a=activeAttempt||pending();if(!a)return;const q=attemptQs(a)[questionIndex];if(!q)return;const selected=Number(answer.dataset.answer),oldAnswer=answerFor(a,q.id),z={questionId:q.id,selected:selected,correct:selected===q.a,answeredAt:new Date().toISOString(),errorType:oldAnswer?oldAnswer.errorType||"":""};if(oldAnswer)Object.assign(oldAnswer,z);else a.answers.push(z);if(a.mode==="practice"){a.feedbackPending=true;a.feedbackQuestionId=q.id;}save();renderQuiz();return;}
+const next=e.target.closest("[data-next]");if(next){questionIndex=Math.min(activeAttempt.questionIds.length-1,questionIndex+1);renderQuiz();return;}
+const prev=e.target.closest("[data-prev]");if(prev){questionIndex=Math.max(0,questionIndex-1);renderQuiz();return;}
+const go=e.target.closest("[data-goto]");if(go){questionIndex=Number(go.dataset.goto);renderQuiz();return;}
+const l=e.target.closest("[data-lesson]");if(l){lessonIndex=Number(l.dataset.lesson);renderStudy();return;}
+const check=e.target.closest("[data-lcheck]");if(check){const lesson=LESSONS[lessonIndex],i=Number(check.dataset.lcheck),ok=i===lesson.answer,box=document.getElementById("lessonFeedback");if(box)box.innerHTML='<div class="math-feedback '+(ok?"feedback-correct":"feedback-wrong")+'"><b>'+(ok?"Correto.":"Resposta incorreta.")+'</b><p>'+esc(lesson.why)+'</p></div>';document.querySelectorAll("[data-lcheck]").forEach(function(b){b.disabled=true;if(Number(b.dataset.lcheck)===lesson.answer)b.classList.add("is-correct");else if(b===check)b.classList.add("is-wrong");});return;}
+const open=e.target.closest("[data-open-attempt]");if(open){const a=db.attempts.find(function(x){return x.id===open.dataset.openAttempt;});if(a){if(a.finished)result(a);else{activeAttempt=a;questionIndex=Math.min(answered(a),a.questionIds.length-1);renderQuiz();}}return;}
+});
+document.addEventListener("change",function(e){
+const status=e.target.closest("[data-topic-status]");if(status){const t=TRAIL[Number(status.dataset.topicStatus)];if(t){db.topics[t[0]]=status.value;save();renderTrail();toast("Progresso atualizado.");}return;}
+const error=e.target.closest("[data-error-classify]");if(error){setError(error.dataset.test,error.dataset.qid,error.value);return;}
+const file=e.target.closest("#mathImportFile");if(file&&file.files&&file.files[0])importData(file.files[0]);
+});
+document.addEventListener("submit",function(e){if(e.target.id==="simForm"){e.preventDefault();const f=new FormData(e.target);start("simulation",String(f.get("topic")),Number(f.get("count")));}});
+document.addEventListener("change",function(e){const error=e.target.closest("[data-error-classify]");if(error)setError(error.dataset.test,error.dataset.qid,error.value);});
+if(location.hash.indexOf("advanced:mathematics")===0||location.search.indexOf("area=matematica")!==-1)renderHome();
+else renderHome();
 })();

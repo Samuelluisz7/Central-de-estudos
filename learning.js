@@ -253,7 +253,7 @@ function boot() {
       e.preventDefault(); const f=new FormData(form),questions=+(f.get("questions")||0),correct=+(f.get("correct")||0);
       if(correct>questions){toast("Acertos não podem superar o número de questões.");return;}
       const topicId=String(f.get("topic")||""), stage=String(f.get("stage")), subjObj=subjectById(String(f.get("subject")));
-      const item={id:id(),subjectId:subjObj.id,subjectName:subjObj.name,topicId,topicTitle:topicById(topicId)?.title||"",stage,stageLabel:stages.find(x=>x[0]===stage)[1],date:String(f.get("date")),duration:+f.get("duration"),questions,correct,confidence:String(f.get("confidence")),notes:String(f.get("notes")||""),checkpoints:checkpointDrafts.map(c=>Object.assign({},c,{subjectId:subjObj.id,subjectName:subjObj.name,topicId:c.topicId||topicId,topicTitle:c.topicTitle||topicById(topicId)?.title||"Estudo geral"}))};
+      const item={id:id(),subjectId:subjObj.id,subjectName:subjObj.name,topicId,topicTitle:topicById(topicId)?.title||"",stage,stageLabel:stages.find(x=>x[0]===stage)[1],date:String(f.get("date")),duration:+f.get("duration"),questions,correct,confidence:String(f.get("confidence")),notes:String(f.get("notes")||""),checkpoints:checkpointDrafts.map(c=>{const capturedSubject=subjectById(c.subjectId)||subjObj;return Object.assign({},c,{subjectId:capturedSubject.id,subjectName:capturedSubject.name,topicId:c.topicId||topicId,topicTitle:c.topicId?c.topicTitle:(topicById(topicId)?.title||"Estudo geral")});})};
       db.sessions.push(item);
       if(topicId){const r=record(topicId);r.stages[stage]=true;r.updatedAt=new Date().toISOString();scheduleReviews(item);}
       save();closeModal();render("sessions");toast("Sessão registrada e revisões programadas.");

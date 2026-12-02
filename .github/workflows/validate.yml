@@ -19,6 +19,14 @@ jobs:
           node --check catalog.js
           node --check advanced.js
           node --check navigation.js
+          node --check learning.js
+          node --check mathematics.js
+
+      - name: Validate Supabase deployment files
+        run: |
+          test -s supabase/config.toml
+          test -s supabase/migrations/202612020001_learning_assessments.sql
+          test -s supabase/functions/evaluate-learning-checkpoint/index.ts
 
       - name: Validate study catalog
         run: |

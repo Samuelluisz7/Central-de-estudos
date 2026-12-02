@@ -2,34 +2,37 @@
 
 ## Estado atual
 
-A interface de sessões já permite registrar várias verificações durante o estudo. Cada checkpoint guarda a pergunta, a justificativa do estudante, o código de confiança (C/D/CH), a autoavaliação e o contexto curricular. Os registros permanecem no armazenamento local atual do navegador.
+A interface de sessões permite registrar verificações durante o estudo. Cada checkpoint guarda pergunta, resposta/justificativa, confiança C/D/CH, autoavaliação e contexto curricular. Os registros continuam no armazenamento local do navegador.
 
-A avaliação automática ainda não está ativa. O frontend atual não possui autenticação Supabase nem sincronização remota; por isso, não deve enviar respostas para uma função pública nem fingir que o Professor IA avaliou uma resposta.
+A avaliação automática está preparada no backend, mas não está ativa no frontend: ainda faltam autenticação Supabase na aplicação, chamada autenticada da Edge Function e sincronização dos dados locais. A interface não deve fingir que uma avaliação foi realizada.
 
-## Projeto Supabase
+## Projeto dedicado
 
-**Não reutilize o projeto chamado Santino.** Ele contém tabelas e funções da loja anterior. Crie ou indique um projeto separado, dedicado à Central de Estudos, antes de aplicar a migração.
+O projeto de destino desta configuração é **Central de Estudos**, Project ID `loqtbxqxvxgynjsewuzd`. Não altere nem utilize o projeto Santino.
 
-A pasta `supabase/migrations` contém o esquema da tabela `learning_assessments`, com Row Level Security por usuário. A função `evaluate-learning-checkpoint` exige JWT válido e grava os resultados usando o contexto autenticado do usuário.
+A migração `supabase/migrations/202612020001_learning_assessments.sql` cria a tabela `learning_assessments`, com Row Level Security por usuário. A função `evaluate-learning-checkpoint` exige JWT válido, avalia a resposta via OpenAI Responses API e persiste o resultado no contexto autenticado.
 
-## Segredos no projeto dedicado
+## Implantação pelo GitHub Actions
 
-Configure no Supabase Edge Function Secrets:
+O workflow `.github/workflows/deploy-supabase.yml` aplica as migrações e implanta a Edge Function no projeto dedicado. Ele pode ser executado manualmente em **GitHub → Actions → Deploy Central de Estudos to Supabase → Run workflow**, ou automaticamente quando arquivos da pasta `supabase/` forem alterados na branch `main`.
 
-- `OPENAI_API_KEY`: chave da API OpenAI.
-- `OPENAI_MODEL`: modelo habilitado para a API Responses.
-- `ALLOWED_ORIGINS`: origens autorizadas, separadas por vírgula. Exemplo: `https://samuelluisz7.github.io,http://localhost:5500`.
+Configure estes valores em **GitHub → Settings → Secrets and variables → Actions → New repository secret**:
 
-O projeto Supabase injeta `SUPABASE_URL` e as chaves publishable/anon. Não coloque `OPENAI_API_KEY`, secret key ou service-role key no GitHub nem no navegador.
+- `SUPABASE_ACCESS_TOKEN`: access token pessoal criado no painel Supabase.
+- `SUPABASE_DB_PASSWORD`: senha do banco definida ao criar o projeto.
+- `OPENAI_API_KEY`: chave da API OpenAI. A API é cobrada separadamente do plano ChatGPT.
+- `OPENAI_MODEL`: identificador de um modelo habilitado para a conta da API e compatível com Responses API.
 
-## Ordem de ativação
+Os dois primeiros são necessários para aplicar migrações e implantar a função. Os dois últimos são necessários para a função efetivamente avaliar respostas. Se os segredos OpenAI estiverem ausentes, o workflow implanta a função, mas a avaliação responderá que a configuração do servidor está incompleta.
 
-1. Criar/selecionar um projeto Supabase exclusivo da Central.
-2. Aplicar a migração SQL.
-3. Configurar os segredos da Edge Function.
-4. Implantar `evaluate-learning-checkpoint`.
-5. Implementar autenticação Supabase no frontend e a chamada autenticada da função.
-6. Migrar, com confirmação e validação, os registros locais para o banco remoto.
-7. Testar isolamento RLS, reenvio idempotente, erros de autenticação e avaliação com C/D/CH.
+O workflow fixa explicitamente o Project ID `loqtbxqxvxgynjsewuzd`; isso evita apontar acidentalmente para a Santino. Não coloque tokens, senha do banco, chave OpenAI, service-role key ou secret key no repositório, no código do navegador ou nesta documentação.
 
-A função usa a API Responses da OpenAI. A chave da OpenAI fica somente no ambiente seguro da função, nunca no HTML ou no JavaScript público.
+## O que ainda falta para ativar na aplicação
+
+1. Configurar URL e publishable key do projeto dedicado no frontend.
+2. Implementar autenticação Supabase na aplicação.
+3. Enviar checkpoints autenticados para a Edge Function e exibir a avaliação real.
+4. Definir e testar a sincronização dos demais dados de estudo hoje guardados em localStorage.
+5. Testar RLS, sessão expirada, reenvio idempotente e erros do serviço.
+
+A chave publishable pode ser usada no cliente. Chaves secret/service-role e a chave OpenAI devem permanecer exclusivamente no servidor. Até que os itens acima sejam concluídos e testados, a Central continua operando com seus dados locais e backups atuais.

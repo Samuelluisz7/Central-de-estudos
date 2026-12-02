@@ -1,0 +1,4 @@
+project_id = "central-de-estudos"
+
+[functions.evaluate-learning-checkpoint]
+verify_jwt = true

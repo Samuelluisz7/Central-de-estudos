@@ -16,6 +16,7 @@ Ambiente web de aprendizagem e acompanhamento para ENEM e vestibulares.
 - Área dedicada de Redação com trilha, histórico e notas por competência.
 - Guia de estudo com ciclo de aprendizagem e regras de consolidação.
 - Banco de dificuldades com classificação E1–E6, causa, ação corretiva e evidência de superação.
+- Verificações formativas durante sessões: pergunta, justificativa, confiança C/D/CH e autoavaliação, com histórico próprio.
 - Planejamento semanal flexível por dia, duração, matéria, tópico e tipo de bloco.
 - Biblioteca de prompts especializados para diagnóstico, aula, questões, análise de erros, revisão, redação e relatório à Central.
 - Exportação e importação dos dados flexíveis, além do backup de sessões e progresso.
@@ -35,7 +36,7 @@ Ambiente web de aprendizagem e acompanhamento para ENEM e vestibulares.
 A sequência de trabalho é: diagnosticar → compreender → aplicar → corrigir → revisar. Assistir a uma aula ou ler um resumo não equivale a domínio. O avanço deve ser sustentado por questões, recuperação ativa e retenção.
 
 ## Armazenamento
-Os dados são locais ao navegador (localStorage). Não há autenticação, servidor, sincronização entre dispositivos ou banco de dados remoto. Exporte backups periodicamente, especialmente antes de limpar os dados do navegador.
+A aplicação principal ainda mantém os dados no navegador (localStorage); autenticação e sincronização em nuvem não foram ativadas. Os checkpoints formativos são armazenados dentro do registro de cada sessão e entram no backup existente. A pasta `supabase/` contém a migração RLS e a Edge Function autenticada para avaliação por IA, mas ainda não foram aplicadas ou implantadas. Consulte `docs/SETUP-PROFESSOR-IA.md`. O projeto Supabase existente chamado Santino não é utilizado pela Central.
 
 ## Executar
 Abra `index.html` em um navegador moderno. O catálogo compactado é carregado por `catalog.js`; a aplicação-base usa `app.js` e `styles.css`; os recursos flexíveis adicionais ficam em `advanced.js`.

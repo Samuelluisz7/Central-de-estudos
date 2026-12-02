@@ -1,0 +1,66 @@
+name: Deploy Central de Estudos to Supabase
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "supabase/config.toml"
+      - "supabase/migrations/**"
+      - "supabase/functions/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: central-estudos-supabase-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_PROJECT_ID: loqtbxqxvxgynjsewuzd
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+      ALLOWED_ORIGINS: https://samuelluisz7.github.io,http://localhost:5500
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate deployment credentials
+        shell: bash
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo "::error::Configure SUPABASE_ACCESS_TOKEN in GitHub Actions secrets."; exit 1; }
+          test -n "$SUPABASE_DB_PASSWORD" || { echo "::error::Configure SUPABASE_DB_PASSWORD in GitHub Actions secrets."; exit 1; }
+
+      - name: Install Supabase CLI
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Link the dedicated Central de Estudos project
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Apply database migrations
+        run: supabase db push --linked
+
+      - name: Deploy authenticated Professor IA function
+        run: supabase functions deploy evaluate-learning-checkpoint --project-ref "$SUPABASE_PROJECT_ID"
+
+      - name: Configure Professor IA secrets when supplied
+        shell: bash
+        run: |
+          if [[ -n "$OPENAI_API_KEY" && -n "$OPENAI_MODEL" ]]; then
+            umask 077
+            secrets_file="$RUNNER_TEMP/professor-ia-secrets.env"
+            printf 'OPENAI_API_KEY=%s\nOPENAI_MODEL=%s\nALLOWED_ORIGINS=%s\n' \
+              "$OPENAI_API_KEY" "$OPENAI_MODEL" "$ALLOWED_ORIGINS" > "$secrets_file"
+            supabase secrets set --env-file "$secrets_file" --project-ref "$SUPABASE_PROJECT_ID"
+            rm -f "$secrets_file"
+          else
+            echo "::warning::Function deployed, but OpenAI secrets are missing. Automatic assessment will remain unavailable until OPENAI_API_KEY and OPENAI_MODEL are configured."
+          fi
